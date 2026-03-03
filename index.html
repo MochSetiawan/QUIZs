@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis PAI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        h1 { color: #2c3e50; }
+        .hidden { display: none !important; }
+        
+        /* Setup Screen */
+        .setup-box input {
+            padding: 10px;
+            width: 80px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        button:hover { background-color: #2980b9; }
+        
+        /* Quiz Screen */
+        .header-quiz {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+        .timer-box {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e74c3c;
+            background: #fadbd8;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        .progress {
+            font-size: 16px;
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+        .question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: left;
+            line-height: 1.5;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-btn {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            text-align: left;
+            padding: 15px;
+            font-weight: 400;
+            border-radius: 8px;
+            line-height: 1.4;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .option-btn:hover { background-color: #d5dbdb; }
+        .option-btn:disabled { cursor: not-allowed; }
+        
+        /* Feedback Box */
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+        }
+        .feedback.correct { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .feedback.wrong { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .feedback p { margin: 5px 0; font-size: 14px;}
+        .next-btn { margin-top: 15px; width: 100%; background-color: #2ecc71; }
+        .next-btn:hover { background-color: #27ae60; }
+        
+        /* Result Screen */
+        .score { font-size: 60px; font-weight: bold; color: #3498db; margin: 20px 0; }
+
+        /* Responsive Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+                border-radius: 10px;
+            }
+            h1 {
+                font-size: 20px;
+            }
+            .question {
+                font-size: 15px;
+            }
+            .option-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+            button {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+            .header-quiz {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+            .timer-box {
+                font-size: 15px;
+            }
+            .progress {
+                font-size: 14px;
+            }
+            .score {
+                font-size: 42px;
+            }
+            .setup-box input {
+                width: 70px;
+                font-size: 14px;
+            }
+            .feedback p {
+                font-size: 13px;
+            }
+            .feedback h3 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="setup-screen" class="container">
+        <h1>Kuis PAI</h1>
+        <p>Atur waktu per soal (detik):</p>
+        <div class="setup-box">
+            <input type="number" id="time-input" value="30" min="5" max="120">
+        </div>
+        <button onclick="startQuiz()">Mulai Kuis</button>
+    </div>
+
+    <div id="quiz-screen" class="container hidden">
+        <div class="header-quiz">
+            <div class="progress" id="question-progress">Soal 1/25</div>
+            <div class="timer-box">⏳ <span id="time-display">30</span>s</div>
+        </div>
+        <div id="question-text" class="question">Pertanyaan muncul di sini</div>
+        <div id="options-container" class="options"></div>
+        
+        <div id="feedback-box" class="feedback hidden">
+            <h3 id="feedback-title"></h3>
+            <p id="feedback-desc"></p>
+            <button class="next-btn" onclick="nextQuestion()">Lanjut Soal Berikutnya</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="container hidden">
+        <h1>Kuis Selesai!</h1>
+        <p>Skor Akhir Kamu:</p>
+        <div id="final-score" class="score">0 / 50</div>
+        <button onclick="location.reload()">Mulai Lagi dari Awal</button>
+    </div>
+
+    <script>
+        // Data 25 Soal Part 1
+        const dbQuestions = [
+            {
+                question: "Baca dengan seksama penggalan ayat QS. Al Maidah/5:48 berikut! ... فَٱسۡتَبِقُواْ ٱلۡخَيۡرَٰتِۚ ... Arti kata dari kalimat 'Fas-tabiqul khairat' adalah. …",
+                options: [
+                    "Kami turunkan kepadamu Al Quran dengan membawa kebenaran", 
+                    "Yaitu kitab-kitab yang diturunkan sebelumnya", 
+                    "Putuskanlah perkara menurut apa yang Allah turunkan", 
+                    "Kami berikan aturan dan jalan yang terang", 
+                    "Maka berlomba-lombalah berbuat kebajikan"
+                ],
+                answerIndex: 4,
+                explanation: "Lafadz 'Fastabiqul khairat' secara harfiah berarti berlomba-lombalah dalam berbuat kebaikan atau kebajikan."
+            },
+            {
+                question: "Kekerasan dalam pacaran mencapai posisi kedua terbanyak. Merujuk data tersebut, perintah Allah Swt. dalam Q.S. al-Isra ayat 32 menyimpan banyak hikmah. Berikut ini yang bisa kita lakukan sebagai seorang muslim dalam menghadapi fenomena di atas adalah ....",
+                options: [
+                    "Mengingatkan teman yang berpacaran dengan menghalalkan segala cara", 
+                    "Tetap berpacaran, namun berusaha untuk tidak bertemu secara langsung", 
+                    "Menjauhi komunikasi maupun pergaulan dengan lawan jenis", 
+                    "Menjauhi ikhtilat dan memilih pergaulan yang sehat dan positif", 
+                    "Tidak meninggalkan salat dan selalu berzikir kepada Allah Swt."
+                ],
+                answerIndex: 3,
+                explanation: "Q.S. Al-Isra ayat 32 melarang mendekati zina. Sikap preventif terbaik adalah menjauhi ikhtilat (campur baur bebas laki-laki dan perempuan) dan memilih pergaulan yang sehat."
+            },
+            {
+                question: "Islam sangat menganjurkan untuk memiliki daya pikir yang kritis, meneliti dan mengkaji segala hal yang terkait dengan makhluk ciptaan Allah Swt., sebagaimana hadis 'Tafakkaru fi khalqillah wa la tafakkaru fi dzatillah' yang maksudnya adalah….",
+                options: [
+                    "Berpikirlah atas qadha dan segala takdir-Nya dan jangan mengeluh", 
+                    "Renungkan dan berdzikirlah dengan nama-nama Allah yang indah", 
+                    "Pikirkanlah ciptaan Allah dan jangan memikirkan Dzat-Nya atau Hakikat-Nya", 
+                    "Orang-orang yang berfikir dan berdzikir disebut ulil albab", 
+                    "Biasakannlah berdzikir dengan selalu menyebut al-Asmaul Husna"
+                ],
+                answerIndex: 2,
+                explanation: "Hadis tersebut secara jelas melarang kita memikirkan wujud/Dzat Allah karena akal manusia tidak akan sanggup menjangkaunya, melainkan diperintahkan untuk memikirkan ciptaan-Nya saja."
+            },
+            {
+                question: "Orang-orang yang berakal atau memiliki kemampuan berpikir kritis serta akal budi yang bersih disebut dalam QS. Ali Imron/3:190-191 dengan istilah ulil albab, menurut ayat tersebut ulil albab adalah. …",
+                options: [
+                    "Orang-orang yang senantiasa berdzikir dan berpikir tentang penciptaan langit dan bumi", 
+                    "Orang-orang yang senantiasa berdzikir dalam keadan berdiri, duduk ataupun berbaring", 
+                    "Orang-orang yang mampu menyeimbangkan antara kebutuhan urusan dunia dan urusan akhirat", 
+                    "Orang-orang yang selalu menjaga persatuan dan kebersamaan dalam kehidupan bermasyarakat", 
+                    "Orang-orang yang mementingkan agama, membela agama dan memelihara keberagaman"
+                ],
+                answerIndex: 0,
+                explanation: "Ulil Albab dalam ayat tersebut dicirikan dengan dua hal yang seimbang: senantiasa berdzikir (mengingat Allah) dan tafakkur (berpikir tentang ciptaan-Nya)."
+            },
+            {
+                question: "Prof. Dr. Quraish Shihab mengelompokan kaum musyrikin ke dalam dua golongan pada QS Yunus. Ada yang percaya tetapi menolak karena keras kepala, dan ada yang benar-benar tidak percaya. Penjelasan ini didapatkan dari potongan ayat. …",
+                options: [
+                    "Waminhum man yu'minu bihi waminhum man la yu'minu bihi (Dan di antara mereka ada yang beriman, dan ada yang tidak beriman)", 
+                    "Wa rabbuka a'lamu bil mufsidin", 
+                    "Lii 'amalii walakum 'amalukum", 
+                    "Antum bari-uuna mimmaa a'malu", 
+                    "Wa ana bari-um mimmaa ta'maluun"
+                ],
+                answerIndex: 0,
+                explanation: "Potongan ayat 'Waminhum man yu'minu bihi waminhum man la yu'minu bihi' membagi respon manusia terhadap Al-Qur'an menjadi kelompok yang beriman dan yang menolak beriman."
+            },
+            {
+                question: "Allah Swt. menciptakan manusia berbeda satu dengan yang lain... Islam juga mengajarkan sikap tasamuh. Berikut ini yang merupakan wujud sikap tasamuh adalah. …",
+                options: [
+                    "Bergaul dengan semua teman tanpa membedakan agamanya", 
+                    "Menghina dan menjelek-jelekkan ajaran agama lain", 
+                    "Ikut merayakan hari besar keagamaan umat lain", 
+                    "Tidak memberikan kesempatan untuk melaksanakan ibadah", 
+                    "Mencurigai praktek ibadah orang lain karena berbeda"
+                ],
+                answerIndex: 0,
+                explanation: "Tasamuh berarti toleransi. Wujudnya adalah bergaul dan berbuat baik dalam urusan muamalah sosial tanpa membedakan agama, tanpa harus mengikuti ritual keagamaannya."
+            },
+            {
+                question: "Perhatikan pernyataan: a) Iman kepada Allah, b) Membaca Al-Qur'an, c) Mencintai dan membenci karena Allah, d) Ikhlas dan menjauhi sifat munafik, e) Belajar. Yang merupakan cabang iman dari ranah ma’rifatun bil qolbi (hati) adalah….",
+                options: [
+                    "a) – b) – c)", 
+                    "a) – c) – d)", 
+                    "a) – d) – e)", 
+                    "b) – c) – d)", 
+                    "b) – d) – e)"
+                ],
+                answerIndex: 1,
+                explanation: "Ma'rifatun bil qolbi adalah amalan hati. Iman kepada Allah, mencintai karena Allah, dan ikhlas adalah perbuatan batin/hati. Membaca Al-Qur'an adalah amalan lisan."
+            },
+            {
+                question: "Berdasarkan penjelasan Imam al-Ghazali, hadis tentang menangis dan takut (khauf) kepada Allah berkaitan dengan beberapa hal, KECUALI. …",
+                options: [
+                    "Takut tidak diterimanya taubat dan takut tidak mampu istiqomah", 
+                    "Takut akan mengikuti hawa nafsu dan tertipu duniawi", 
+                    "Takut terperosok dalam maksiat dan siksa kubur", 
+                    "Takut terjebak pada kesibukan yang melalaikan dari Allah", 
+                    "Takut mendapatkan siksaan di dunia dan takut mendapatkan nikmat surga"
+                ],
+                answerIndex: 4,
+                explanation: "Takut mendapatkan nikmat surga bertentangan dengan ajaran Islam. Setiap Muslim dianjurkan untuk sangat berharap (Raja') agar dimasukkan ke surga."
+            },
+            {
+                question: "Ahmad terus menagih utang, namun Bayu terus mengulur-ulur waktu pembayaran padahal ia sudah berjanji. Oleh karena itu berhati-hatilah dengan janji karena bahaya janji adalah….",
+                options: [
+                    "Hidupnya sangat menyenangkan", 
+                    "Hidupnya banyak dipercaya orang", 
+                    "Karirnya akan semakin memuncak", 
+                    "Hidupnya tidak akan dipercayai lagi", 
+                    "Selalu dicari keberadaanya"
+                ],
+                answerIndex: 3,
+                explanation: "Ingkar janji adalah salah satu ciri kemunafikan. Akibat sosial yang paling fatal di dunia adalah hilangnya kepercayaan (trust) dari orang lain."
+            },
+            {
+                question: "Pribadi yang bersyukur ditandai menyatunya hati, lisan dan perbuatan. Hikmah dan keuntungan orang yang selalu bersyukur adalah, KECUALI . …",
+                options: [
+                    "Hidupnya jauh lebih produktif", 
+                    "Selalu berbahagia dan bersikap optimis", 
+                    "Menjadi orang yang diistimewakan dan dicintai Allah", 
+                    "Memperoleh surga yang penuh dengan kenikmatan", 
+                    "Hartanya akan selalu bertambah walaupun malas"
+                ],
+                answerIndex: 4,
+                explanation: "Rezeki/harta bertambah adalah janji Allah bagi yang bersyukur, namun kemalasan sangat dicela dalam Islam. Bersyukur dengan perbuatan berarti giat dan rajin berusaha."
+            },
+            {
+                question: "Jika seseorang beribadah tidak lagi didasari keinginan dunia maupun akhirat, melainkan didasari oleh rasa mahabbah (cinta) dan rindu kepada Allah Swt, orang tersebut termasuk dalam kategori ikhlas . …",
+                options: [
+                    "Ikhlas awam", 
+                    "Ikhlas khawas", 
+                    "Ikhlas khawashul khawas", 
+                    "Ikhlas Ridho", 
+                    "Ikhlas saja"
+                ],
+                answerIndex: 2,
+                explanation: "Tingkatan tertinggi adalah Ikhlas Khawashul Khawas (orang yang paling khusus), di mana ibadahnya murni didorong oleh rasa cinta (mahabbah) dan kerinduan kepada Allah, bukan karena surga atau neraka."
+            },
+            {
+                question: "Dari ketiga tipologi golongan manusia (mukmin, kafir, munafik), kategori orang munafik adalah yang paling berbahaya sebab kelompok ini sulit dikenali. Ciri-ciri orang munafik adalah. …",
+                options: [
+                    "Berkata benar", 
+                    "Berdusta", 
+                    "Selalu tepat janji", 
+                    "Dapat dipercaya", 
+                    "Berintegritas"
+                ],
+                answerIndex: 1,
+                explanation: "Dalam hadis, ciri utama munafik ada 3: Jika berbicara ia berdusta, jika berjanji ia ingkar, dan jika diberi amanah ia berkhianat."
+            },
+            {
+                question: "Pak Fulan menderita sakit gula, ia menerima musibah ini dengan hati yang ikhlas, sabar dan selalu berdo’a kepada Allah agar penyakitnya diangkat. Dari cerita tersebut Pak Fulan termasuk orang yang memiliki ....",
+                options: [
+                    "Qalbun Salim", 
+                    "Mayyit al-qalb", 
+                    "Maridh al-qalb", 
+                    "Qaswat al-qalb", 
+                    "Qalbun mayyitun"
+                ],
+                answerIndex: 0,
+                explanation: "Qalbun Salim berarti 'hati yang selamat/sehat'. Ia menerima ketetapan Allah dengan ikhlas dan tetap berprasangka baik (sabar dan berdoa)."
+            },
+            {
+                question: "Perhatikan pernyataan: 1) Punya ide sekalipun salah harus diwujudkan, 2) Bersikeras melakukan sesuatu, 3) Menuduh ide orang lain buruk, 4) Marah ketika orang membujuk. Dari pernyataan tersebut yang merupakan ciri-ciri keras kepala adalah ....",
+                options: [
+                    "1, 2, 4, dan 5", 
+                    "1, 2, 3, dan 4", 
+                    "2, 3, 4, dan 5", 
+                    "2, 3, dan 4", 
+                    "2, 3, dan 5"
+                ],
+                answerIndex: 1,
+                explanation: "Pernyataan 1 hingga 4 menunjukkan keengganan untuk mendengarkan orang lain dan memaksakan ego, yang merupakan definisi sifat keras kepala. Pernyataan 5 (melaksanakan ide bersama) adalah sikap kooperatif."
+            },
+            {
+                question: "Allah melarang berbuat tabzir dan isrof juga melarang kikir dan bakhil. Contoh bersikap hemat yang tepat adalah. …",
+                options: [
+                    "Membeli kebutuhan selama sebulan sesuai dana yang dimiliki", 
+                    "Membeli makan satu kali sehari", 
+                    "Bersedekah dua ribu rupiah per hari", 
+                    "Membeli makanan setengah porsi", 
+                    "Memilih jalan kaki padahal memiliki kendaraan"
+                ],
+                answerIndex: 0,
+                explanation: "Hemat berarti proporsional, membelanjakan harta sesuai dengan kebutuhan (tidak boros/israf dan tidak pelit/bakhil)."
+            },
+            {
+                question: "Dalam firman-Nya (QS. Al-Baqarah: 264), Allah mengggambarkan perumpamaan bagi orang yang suka berperilaku riya sebagai perbuatan yang merugikan. Perumpamaan itu adalah. …",
+                options: [
+                    "Seperti batu licin yang di atasnya ada tanah, kemudian ditimpa hujan lebat, lalu bersihlah batu itu", 
+                    "Seperti seseorang yang mengumpulkan kayu bakar kemudian dibakar habis menjadi abu", 
+                    "Seperti air hujan yang menyirami tanaman lalu tumbuh segala macam rumput hijau", 
+                    "Seperti menabur garam pada sebuah kolam dan airnya tetap tawar", 
+                    "Seperti air menetes sedikit demi sedikit lama kelamaan gelas menjadi penuh"
+                ],
+                answerIndex: 0,
+                explanation: "Amal orang riya diumpamakan debu di atas batu licin yang tersapu habis oleh hujan lebat. Tampak subur di mata manusia (ada debunya), tapi tidak memiliki akar dan pahala di mata Allah."
+            },
+            {
+                question: "Rafi suka bergaul dengan teman sekolah lain yang sering tawuran, malas, dan suka bolos, sehingga ia terpengaruh. Faktor penyebab terpengaruhnya Rafi pada perilaku menyimpang disebut. …",
+                options: [
+                    "Juvenile delinquency", 
+                    "Rational choice", 
+                    "Social disorganization", 
+                    "Strain", 
+                    "Defferential association"
+                ],
+                answerIndex: 4,
+                explanation: "Differential association adalah teori di mana seseorang belajar perilaku menyimpang melalui interaksi (pergaulan) dengan orang-orang yang juga menyimpang."
+            },
+            {
+                question: "Penetapan hukum pengharaman khamr tidak sekaligus diharamkan, melainkan bertahap. Tiga tahapan tersebut terdiri. …",
+                options: [
+                    "Tahap penegasan haram – larangan solat saat mabuk – perbuatan dosa besar", 
+                    "Tahap informasi khamr banyak madharat – larangan solat saat mabuk – penegasan khamr haram", 
+                    "Tahap larangan solat saat mabuk – informasi khamr haram – kebiasaan jahiliyah", 
+                    "Tahap kebolehan meminum – tahap larangan – tahap pengharaman", 
+                    "Tahap informasi perbuatan keji – informasi buah anggur – mengharamkan"
+                ],
+                answerIndex: 1,
+                explanation: "Tahapannya sesuai urutan turunnya ayat: 1) QS Al-Baqarah 219 (dosanya lebih besar dari manfaat), 2) QS An-Nisa 43 (larangan mendekati shalat saat mabuk), 3) QS Al-Maidah 90 (haram mutlak)."
+            },
+            {
+                question: "Kita harus memiliki adab ketika berinteraksi dengan orang lain saat menggunakan media sosial. Dibawah ini BUKAN merupakan adab menggunakan media sosial adalah. …",
+                options: [
+                    "Menggunakan media social sebagai sarana berbagi kebaikan", 
+                    "Melakukan tabayyun sebelum berita disebarkan", 
+                    "Berbagi informasi atau update status dilandasi dengan sikap riya", 
+                    "Sampaikan informasi dengan benar bukan menyebar hoaks", 
+                    "Hindarilah bahasa yang menyinggung atau menyakiti orang lain"
+                ],
+                answerIndex: 2,
+                explanation: "Sikap riya (pamer/ingin dipuji) adalah penyakit hati yang sangat dilarang dalam Islam, termasuk saat memposting sesuatu di media sosial."
+            },
+            {
+                question: "Hadis: 'Tiga perkara yang apabila terdapat dalam diri seseorang, ia akan merasakan manisnya iman: menjadikan Allah & Rasul lebih dicintainya... membenci kembali kepada kekufuran'. Manakah contoh perilaku yang sesuai?",
+                options: [
+                    "Arman pandai bergaul tapi sering menipu", 
+                    "Firman sangat mencintai Lucy sampai terjerumus zina", 
+                    "Fatma sering berbohong kepada orangtuanya", 
+                    "Baron pernah terjerumus kemaksiatan, saat ini ia bertobat dan istiqomah dalam kebaikan", 
+                    "Panji hanya percaya pada Al qur’an dan menolak ajaran Rasulullah"
+                ],
+                answerIndex: 3,
+                explanation: "Sikap Baron yang bertobat dan istiqomah (membenci kembali kepada kemaksiatan/kekufuran) adalah wujud nyata dari seseorang yang sedang merasakan 'manisnya iman' sesuai hadis tersebut."
+            },
+            {
+                question: "Iman merupakan landasan bagi seorang muslim, Islam adalah bangunannya. Adapun yang menjadi indikator seseorang disebut sebagai muslim adalah. …",
+                options: [
+                    "Hanya mengucapkan dua kalimat syahadat", 
+                    "Melakukan salat lima waktu dengan benar", 
+                    "Menunaikan zakat dalam jumlah yang besar", 
+                    "Melakukan puasa hanya pada bulan Ramadan", 
+                    "Melaksanakan lima perkara yang terangkum dalam rukun Islam"
+                ],
+                answerIndex: 4,
+                explanation: "Identitas dasar seorang Muslim secara praktik (Islam) diukur dari komitmennya menjalankan 5 poin dalam Rukun Islam: Syahadat, Shalat, Zakat, Puasa, dan Haji (bila mampu)."
+            },
+            {
+                question: "Diantara prinsip syari’ah dalam perbankan yang benar dibawah ini adalah. …",
+                options: [
+                    "Pembiayaan dengan prinsip bagi hasil (murabahah)", 
+                    "Prinsip jual beli barang untuk memperoleh keuntungan (muzara’ah)", 
+                    "Pembiayaan dengan prinsip penyertaan modal (musyarakah)", 
+                    "Pembiayaan barang modal dengan sewa murni (tijarah)", 
+                    "Pemindahan hak milik barang dan jasa (ijarah wa iqtina)"
+                ],
+                answerIndex: 2,
+                explanation: "Musyarakah adalah akad kerja sama (penyertaan modal) di mana keuntungannya dibagi sesuai porsi. (Note: Murabahah adalah jual beli, bukan bagi hasil)."
+            },
+            {
+                question: "Hamdan menyisihkan penghasilannya untuk ditabung/dititipkan di bank syariah untuk antisipasi jika sewaktu-waktu diambil kembali. Transaksi perbankan yang dilakukan oleh Hamdan disebut dengan….",
+                options: [
+                    "Wadi’ah", 
+                    "Wakalah", 
+                    "Kafalah", 
+                    "Mudharabah", 
+                    "Musyarakah"
+                ],
+                answerIndex: 0,
+                explanation: "Wadi'ah adalah akad titipan murni dari satu pihak ke pihak lain (dalam hal ini bank), di mana uang tersebut bisa diambil kapan saja sesuai kesepakatan."
+            },
+            {
+                question: "Kata al-kulliyatul al-khamsah sering disebut dengan maqashid syari’ah yang bermakna. …",
+                options: [
+                    "Lima prinsip dasar hukum Islam yang bertujuan mewujudkan kemaslahatan, jika tidak ada akan muncul kemafsadatan", 
+                    "Prinsip dasar yang diwujudkan dalam kaidah wajib, sunah, haram, mubah, makruh", 
+                    "Hukum-hukum muamalah yang dikembangkan mujtahid", 
+                    "Tujuh prinsip toleran dalam beragama", 
+                    "Semua jawaban salah"
+                ],
+                answerIndex: 0,
+                explanation: "Maqashid syariah (Kulliyatul Khamsah) adalah 5 tujuan utama hukum Islam (menjaga agama, jiwa, akal, keturunan, dan harta) untuk mewujudkan kemaslahatan manusia."
+            },
+            {
+                question: "Menjaga nyawa dijadikan alasan diberlakukannya hukum qisas terhadap perbuatan pidana, atau membedah jenazah ibu demi menyelamatkan bayinya. Ini membuktikan nyawa penting. Dalam istilah maqashid as syari’ah disebut. …",
+                options: [
+                    "Hifzhu al-din", 
+                    "Hifzhu al-nasl", 
+                    "Hifzhu al-nafs", 
+                    "Hifzhu al-mal", 
+                    "Hifzhu al-‘aql"
+                ],
+                answerIndex: 2,
+                explanation: "Hifzhu al-Nafs artinya adalah 'Menjaga Jiwa/Nyawa'. Ini adalah salah satu dari 5 prinsip dasar maqashid syariah."
+            },
+            {
+                question: "Jika ditinjau dari makna istilah, ada beberapa pengertian dakwah, yaitu… KECUALI. …",
+                options: [
+                    "Setiap kegiatan yang mengajak, menyeru untuk beriman kepada Allah", 
+                    "Kegiatan mengajak orang lain ke jalan Allah secara lisan atau perbuatan", 
+                    "Kegiatan mengajak orang-orang untuk mengamalkan ajaran Islam", 
+                    "Seruan atau ajakan kepada keinsafan agar keadaannya lebih baik", 
+                    "Menyampaikan pesan kebaikan dan memaksakan kehendak dengan sikap intoleran"
+                ],
+                answerIndex: 4,
+                explanation: "Dakwah dalam Islam tidak pernah mengajarkan pemaksaan kehendak atau sikap intoleran, melainkan harus dilakukan dengan hikmah dan cara yang baik."
+            },
+            {
+                question: "Berdasarkan terjemah Q.S. an-Nahl/16: 125, terdapat tiga metode dakwah yaitu. …",
+                options: [
+                    "Dakwah dengan cara hikmah, mauidzatul hasanah dan mujadalah", 
+                    "Dakwah dengan cara bijaksana, nasihat yang baik dan memaksakan kehendak", 
+                    "Dakwah dengan cara hikmah, pelajaran hidup dan debat kusir", 
+                    "Dakwah dengan cara keteladanan, perbuatan dan tukar pikiran", 
+                    "Dakwah dengan cara amar ma’ruf nahi munkar"
+                ],
+                answerIndex: 0,
+                explanation: "Tiga metode dakwah di ayat ini adalah: Hikmah (kebijaksanaan), Mauidzatul Hasanah (pengajaran/nasihat yang baik), dan Mujadalah (berdebat/berdiskusi dengan cara yang terbaik)."
+            },
+            {
+                question: "Ikatan lahir batin antara seorang laki-laki dan perempuan untuk hidup bersama dalam suatu rumah tangga melalui akad... Narasi tersebut merupakan pengertian dari. …",
+                options: [
+                    "Pengertian pernikahan", 
+                    "Tujuan pernikahan", 
+                    "Rukun pernikahan", 
+                    "Syarat-syarat pernikahan", 
+                    "Hikmah pernikahan"
+                ],
+                answerIndex: 0,
+                explanation: "Narasi tersebut mendeskripsikan pengertian/definisi pernikahan secara syariat, yang meliputi ikatan lahir batin yang sah melalui akad."
+            },
+            {
+                question: "Sumber hukum Islam terdiri dari Al Qur’an, Hadis dan Ijtihad. Pengertian dari Ijtihad adalah. …",
+                options: [
+                    "Kumpulan firman Allah yang diturunkan kepada nabi Muhammad", 
+                    "Segala ucapan, perbuatan dan ketetapan nabi Muhammad", 
+                    "Mencurahkan segenap pikiran untuk menetapkan suatu hukum yang tidak terdapat dalam Al Qur’an dan Hadis", 
+                    "Kesepakatan para mujtahid dalam menentukan hukum syara", 
+                    "Menetapkan hukum dengan membandingkan dengan kejadian lain"
+                ],
+                answerIndex: 2,
+                explanation: "Ijtihad adalah usaha sungguh-sungguh para ulama (mencurahkan pikiran) untuk mencari jawaban hukum yang spesifiknya tidak tercantum langsung dalam Al-Qur'an dan Hadis."
+            },
+            {
+                question: "Jalur masuknya Islam ke Nusantara dari Arab masuk dari dua rute, salah satu rute yang benar adalah. …",
+                options: [
+                    "Jalur Barat, dengan rute dari Arab (Mekah dan Madinah), Damaskus, Bagdad, Gujarat, Srilangka, hingga Nusantara", 
+                    "Jalur Timur, dengan rute dari Arab, Yaman, Gujarat, Srilangka, hingga Nusantara", 
+                    "Jalur selatan, dengan rute dari Arab, Yaman, Gujarat, Srilangka, hingga Nusantara", 
+                    "Jalur Tenggara, dengan rute dari Arab, Yaman, Gujarat...", 
+                    "Jalur selatan, dengan rute dari Arab, Damaskus, Bagdad..."
+                ],
+                answerIndex: 0,
+                explanation: "Rute utara/barat penyebaran Islam melewati pusat kekhalifahan di Damaskus (Suriah) dan Baghdad (Irak), lalu ke Gujarat (India), Srilangka, lalu ke Nusantara."
+            },
+            {
+                question: "Strategi dakwah yang digunakan para ulama agar Islam dapat diterima dengan damai di Nusantara adalah melalui. …",
+                options: [
+                    "Pernikahan, Perdagangan, Kesenian, Perjanjian dan Bela diri", 
+                    "Pernikahan, Pendidikan, Permainan, Perjanjian dan Peperangan", 
+                    "Pendidikan, Perdagangan, Tasawuf, Penjajahan dan Bujukan", 
+                    "Perdagangan, Pernikahan, Pendidikan, Kesenian, Tasawuf dan Politik", 
+                    "Perdagangan, Peperangan, Pendidikan dan Politik kekuasaan"
+                ],
+                answerIndex: 3,
+                explanation: "Saluran Islamisasi di Nusantara dilakukan dengan damai melalui 6 jalur utama: Perdagangan, Perkawinan, Pendidikan (Pesantren), Tasawuf, Kesenian, dan Politik (melalui raja-raja)."
+            },
+            {
+                question: "Para wali tidak menyebarkan ajaran Islam dengan mengusik tradisi asli masyarakat Nusantara, bahkan memperkuatnya dengan cara Islami. Langkah strategis dakwah ini disebut. ...",
+                options: [
+                    "Tadrij", 
+                    "Tarikh", 
+                    "Adamul Haraj", 
+                    "Mujadilah", 
+                    "Bil lisan"
+                ],
+                answerIndex: 0,
+                explanation: "Tadrij (bertahap) dan Adamul Haraj (tidak menyulitkan) adalah prinsip dakwah Wali Songo. Pendekatan akulturasi budaya tanpa merusak tradisi ini merupakan bentuk dari Tadrij."
+            },
+            {
+                question: "Disaat jayanya kerajaan-kerajaan Islam, peran ulama sangat menonjol sekali dalam pemerintahan. Adapun perannya yang paling penting adalah …",
+                options: [
+                    "Duduk menemani para pemimpin yang membidangi pemerintahan", 
+                    "Berbeda-beda peran sesuai wilayah atau daerah yang dikuasai", 
+                    "Menjadi penasehat di bidang keagamaan bagi kerajaan", 
+                    "Mempengaruhi pemimpin agar menegakkan aturan", 
+                    "Mengembalikan aturan bernegara yang menyimpang"
+                ],
+                answerIndex: 2,
+                explanation: "Di kerajaan Islam (seperti Demak atau Mataram), Ulama memiliki peran strategis sebagai penasehat spiritual dan hukum (Mufti) bagi Sultan/Raja."
+            },
+            {
+                question: "Berikut pernyataan yang TIDAK SESUAI dengan kiprah Syekh Nawawi al Bantani sebagai sosok yang dapat dijadikan teladan adalah. …",
+                options: [
+                    "Produktif dalam berkarya", 
+                    "Gigih dalam menuntut ilmu", 
+                    "Gemar membaca dan menulis", 
+                    "Hanya berteman dengan ulama", 
+                    "Jiwa patriotism dan cinta tanah air"
+                ],
+                answerIndex: 3,
+                explanation: "Beliau adalah sosok ulama yang merangkul banyak kalangan, tidak eksklusif (tidak 'hanya' berteman dengan ulama saja)."
+            },
+            {
+                question: "Keberhasilan Mbah Sholeh Darat dalam mendidik mencetak kader dakwah dibuktikan dengan muridnya, yaitu KH Ahmad Dahlan yang merupakan pendiri organisasi….",
+                options: [
+                    "Serikat Islam", 
+                    "Serikat Dagang Islam", 
+                    "Muhammadiyah", 
+                    "Nahdhatul Ulama", 
+                    "Persatuan Islam"
+                ],
+                answerIndex: 2,
+                explanation: "KH Ahmad Dahlan adalah tokoh pendiri persyarikatan Muhammadiyah (1912), sedangkan KH Hasyim Asy'ari (yang juga murid Mbah Sholeh Darat) adalah pendiri NU."
+            },
+            {
+                question: "Pertumbuhan umat Islam di dunia melahirkan ilmuwan muslim, salah satunya di Pakistan. Tokoh pembaharuan muslim yang terkenal dari sana adalah. …",
+                options: [
+                    "Muhammad Iqbal", 
+                    "Ibnu Sina", 
+                    "Elijah Muhammad", 
+                    "Muhammad Sidiq", 
+                    "Bani Umayyah"
+                ],
+                answerIndex: 0,
+                explanation: "Muhammad Iqbal adalah penyair, filsuf, dan tokoh pembaharu Islam yang sangat terkenal yang juga menjadi penggagas berdirinya negara Pakistan."
+            },
+            {
+                question: "Di bawah ini BUKAN merupakan faktor berdirinya organisasi Islam Muhammadiyah adalah. …",
+                options: [
+                    "Umat islam tidak memegang teguh Al Qur’an dan Sunnah (tumbuhnya syirik, bid’ah)", 
+                    "Ketiadaan persatuan dan kesatuan diantara umat islam", 
+                    "Keberhasilan lembaga-lembaga pendidikan Islam yang tersebar diseluruh negeri", 
+                    "Banyak umat islam yang hidup dalam fanatisme sempit dan taqlid buta", 
+                    "Kesadaran akan bahaya yang mengancam kehidupan umat islam dari luar"
+                ],
+                answerIndex: 2,
+                explanation: "Justru pada masa itu lembaga pendidikan Islam dianggap masih sangat tradisional dan tertinggal, sehingga KH Ahmad Dahlan mendirikan Muhammadiyah untuk memodernisasi pendidikan."
+            },
+            {
+                question: "Dalam bahasa Arab, arti dari kata 'Musibah' adalah….",
+                options: [
+                    "Kesenangan", 
+                    "Kesedihan", 
+                    "Ujian dari Allah", 
+                    "Segala yang menimpa, baik kesenangan maupun kesusahan", 
+                    "Kematian"
+                ],
+                answerIndex: 3,
+                explanation: "Asal kata musibah adalah 'ashaba' yang berarti mengenai atau menimpa. Dalam Islam, hal baik (kesenangan) maupun buruk (kesusahan) yang menimpa kita disebut musibah/ujian."
+            },
+            {
+                question: "Dalam Q.S. al-Baqarah/2: 155, Allah menyatakan akan menguji hamba-Nya dengan beberapa hal, yaitu...",
+                options: [
+                    "Ketakutan, kelaparan, dan kekurangan harta", 
+                    "Hanya ketakutan", 
+                    "Hanya kesenangan", 
+                    "Kesedihan dan kematian", 
+                    "Harta dan kebanggaan"
+                ],
+                answerIndex: 0,
+                explanation: "Ayat 155 menyebutkan 5 ujian secara spesifik: Ketakutan, kelaparan, kekurangan harta, kekurangan jiwa, dan kekurangan buah-buahan."
+            },
+            {
+                question: "Bagaimana contoh pelaksanaan 'makna sabar' dalam melaksanakan ketaatan kepada Allah Swt.?",
+                options: [
+                    "Menyebarkan kebencian", 
+                    "Menahan diri dari perbuatan baik", 
+                    "Bersikap pasif dalam mengajak orang lain beribadah", 
+                    "Berusaha dengan sabar mengajak keluarga untuk melakukan ketaatan, seperti salat", 
+                    "Menghindari interaksi dengan orang lain"
+                ],
+                answerIndex: 3,
+                explanation: "Sabar dalam ketaatan berarti konsisten dan teguh (tidak menyerah) dalam beribadah dan mengajak pada kebaikan meskipun terasa berat."
+            },
+            {
+                question: "Jenis sabar ketika seseorang diharapkan untuk menahan diri dari kemaksiatan, seperti ghibah dan bullying, adalah….",
+                options: [
+                    "Sabar dalam melaksanakan ketaatan", 
+                    "Sabar dalam menjauhi kemaksiatan", 
+                    "Sabar dalam menerima takdir Allah", 
+                    "Sabar dalam menghadapi ujian hidup", 
+                    "Sabar dalam berdoa kepada Allah"
+                ],
+                answerIndex: 1,
+                explanation: "Karena ghibah dan bullying adalah dosa (maksiat), maka menahan diri dari perilaku tersebut masuk kategori sabar menjauhi kemaksiatan."
+            },
+            {
+                question: "Apa arti kata Islam secara etimologi (bahasa)?",
+                options: [
+                    "Ketaatan dan kepatuhan", 
+                    "Kesuksesan dan kebahagiaan", 
+                    "Keselamatan dan kedamaian", 
+                    "Ketulusan dan kejujuran", 
+                    "Semua jawaban benar"
+                ],
+                answerIndex: 2,
+                explanation: "Etimologi Islam berasal dari kata 'salima' yang berarti selamat, damai, dan sejahtera."
+            },
+            {
+                question: "Siapa yang disebut dengan istilah 'Muhsin'?",
+                options: [
+                    "Orang yang berbuat baik", 
+                    "Orang yang beribadah", 
+                    "Orang yang berpuasa", 
+                    "Orang yang memberi zakat", 
+                    "Orang yang melakukan haji"
+                ],
+                answerIndex: 0,
+                explanation: "Muhsin secara bahasa berarti orang yang berbuat kebaikan (ihsan)."
+            },
+            {
+                question: "Ihsan terbagi menjadi dua macam, yaitu….",
+                options: [
+                    "Ihsan dalam harta dan jiwa", 
+                    "Ihsan dalam ibadah dan kepada semua pemberian Allah", 
+                    "Ihsan dalam doa dan amal", 
+                    "Ihsan kepada orang tua dan masyarakat", 
+                    "Ihsan dalam hati dan akhlak"
+                ],
+                answerIndex: 1,
+                explanation: "Ihsan dibagi menjadi dua garis besar: Ihsan dalam ibadah (menyembah Allah seolah melihat-Nya) dan Ihsan dalam bermuamalah (berbuat baik atas semua kenikmatan dari Allah kepada sesama makhluk)."
+            },
+            {
+                question: "Apa yang dimaksud dengan 'Insan Kamil'?",
+                options: [
+                    "Manusia biasa", 
+                    "Manusia kaya raya", 
+                    "Manusia yang sempurna dalam iman dan amal", 
+                    "Manusia yang pandai berbicara", 
+                    "Manusia yang populer"
+                ],
+                answerIndex: 2,
+                explanation: "Insan kamil adalah konsep manusia paripurna/sempurna, yang memiliki keselarasan utuh antara akal, iman, dan amal perbuatannya."
+            },
+            {
+                question: "Menurut Ali Bin Abi Thalib, bagaimana iman itu terlihat di dalam hati?",
+                options: [
+                    "Seperti asap", 
+                    "Seperti air", 
+                    "Seperti sinar yang putih", 
+                    "Seperti kegelapan", 
+                    "Seperti debu"
+                ],
+                answerIndex: 2,
+                explanation: "Sahabat Ali bin Abi Thalib pernah mengibaratkan iman di dalam hati itu seperti titik cahaya/sinar putih yang akan semakin membesar jika amal ibadahnya bertambah."
+            },
+            {
+                question: "Mengapa iman, Islam, dan Ihsan saling terkait?",
+                options: [
+                    "Karena semua adalah bagian dari akhlak", 
+                    "Karena iman menjadi pondasi Islam", 
+                    "Karena ihsan tidak ada tanpa iman", 
+                    "Karena semua itu penting dalam kehidupan", 
+                    "Semua jawaban benar"
+                ],
+                answerIndex: 4,
+                explanation: "Ketiganya adalah kesatuan ajaran agama. Iman sebagai pondasi, Islam sebagai bangunannya, dan Ihsan sebagai atap/kesempurnaannya (akhlak). Semuanya tidak bisa dipisahkan."
+            },
+            {
+                question: "Hukum bacaan tajwid pada lafadz 'بَٰطِلٗا' (bathilan) apabila diwaqafkan (berhenti dibaca) di akhir kalimat adalah...",
+                options: [
+                    "Mad Thobi’iy", 
+                    "Mad Iwad", 
+                    "Idhgom Bigunah", 
+                    "Alif lam syamsiyah", 
+                    "Ikhfa"
+                ],
+                answerIndex: 1,
+                explanation: "Fathatain (tanwin fathah) yang berada di akhir kalimat dan diwaqafkan (berhenti dibaca) akan berubah menjadi bacaan panjang 2 harakat yang disebut Mad Iwad (dibaca 'bathilaa')."
+            },
+            {
+                question: "Tafsir QS. Ibrahim/14:9: Kaum Nabi Nuh, Ad, dan Tsamud menutupkan tangannya ke mulutnya dengan penuh kebencian dan penolakan kepada Rasul. Sambil berkata. …",
+                options: [
+                    "Sesungguhnya kami tidak percaya sama sekali akan bukti bahwa kamu diutus kepada kami...", 
+                    "Hakikat hidup di dunia ditandai oleh keniscayaan adanya cobaan...", 
+                    "Tidaklah seorang muslim ditimpa suatu musibah lalu ia mengingatnya...", 
+                    "Sesungguhnya kami tidak mengingkari apa-apa yang diperintahkan...", 
+                    "Ya Allah, berikanlah pahala ketika musibah menimpa diri kami..."
+                ],
+                answerIndex: 0,
+                explanation: "Ayat ini menceritakan arogansi kaum-kaum terdahulu yang tidak percaya pada ajaran tauhid para Rasul dan meragukan kerasulan mereka."
+            },
+            {
+                question: "Istilah akhlak tercela (madzmumah) di antaranya adalah Tahawwur dan Ittiba’ al-Hawa. Apa arti dari 'Ittiba’ al-Hawa'?",
+                options: [
+                    "Membabi buta", 
+                    "Memperturutkan nafsu", 
+                    "Temperamental", 
+                    "Pengecut", 
+                    "Murah hati"
+                ],
+                answerIndex: 1,
+                explanation: "Ittiba' (mengikuti) al-Hawa (hawa nafsu) berarti sikap yang selalu menuruti keinginan hawa nafsu secara berlebihan. (Sedangkan Tahawwur berarti membabi buta)."
+            }
+        ];
+
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timer;
+        let timeLeft;
+        let userSetTime;
+
+        function startQuiz() {
+            // Ambil waktu dari input user
+            userSetTime = parseInt(document.getElementById('time-input').value);
+            if (isNaN(userSetTime) || userSetTime < 1) userSetTime = 30;
+
+            // Acak urutan soal
+            questions = [...dbQuestions].sort(() => Math.random() - 0.5);
+            
+            // Tampilkan UI Quiz
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            
+            // Update UI
+            document.getElementById('question-progress').innerText = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
+            document.getElementById('question-text').innerText = `${currentQuestionIndex + 1}. ${q.question}`;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            document.getElementById('feedback-box').classList.add('hidden');
+            
+            // Render pilihan ganda
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Set dan jalankan timer
+            timeLeft = userSetTime;
+            document.getElementById('time-display').innerText = timeLeft;
+            clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('time-display').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timeUp();
+                }
+            }, 1000);
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            clearInterval(timer); 
+            const q = questions[currentQuestionIndex];
+            const isCorrect = (selectedIndex === q.answerIndex);
+            
+            // Kunci semua tombol setelah dijawab
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            showFeedback(isCorrect, q);
+            
+            if (isCorrect) {
+                btnElement.style.backgroundColor = '#2ecc71';
+                btnElement.style.color = 'white';
+                score++;
+            } else {
+                btnElement.style.backgroundColor = '#e74c3c';
+                btnElement.style.color = 'white';
+                // Tunjukin mana jawaban yang benarnya
+                allBtns[q.answerIndex].style.backgroundColor = '#2ecc71';
+                allBtns[q.answerIndex].style.color = 'white';
+            }
+        }
+
+        function timeUp() {
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+            const q = questions[currentQuestionIndex];
+            
+            // Tunjukin jawaban yang benar otomatis
+            allBtns[q.answerIndex].style.backgroundColor = '#2ecc71';
+            allBtns[q.answerIndex].style.color = 'white';
+            
+            showFeedback(false, q, true);
+        }
+
+        function showFeedback(isCorrect, qInfo, isTimeout = false) {
+            const fBox = document.getElementById('feedback-box');
+            const fTitle = document.getElementById('feedback-title');
+            const fDesc = document.getElementById('feedback-desc');
+            
+            fBox.classList.remove('hidden', 'correct', 'wrong');
+            
+            if (isCorrect) {
+                fBox.classList.add('correct');
+                fTitle.innerText = "🎉 Cakep! Jawaban Kamu Benar";
+                fDesc.innerHTML = `<strong>Penjelasan:</strong> ${qInfo.explanation}`;
+            } else {
+                fBox.classList.add('wrong');
+                fTitle.innerText = isTimeout ? "⏰ Waktu Keburu Habis!" : "❌ Yah, Jawaban Kamu Kurang Tepat!";
+                fDesc.innerHTML = `<strong>Jawaban yang benar:</strong> ${qInfo.options[qInfo.answerIndex]}<br><br><strong>Penjelasan:</strong> ${qInfo.explanation}`;
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
+        }
+    </script>
+</body>
+</html>
