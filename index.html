@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis PAI</title>
+    <title>Kuis PPKn 130 Soal</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
         
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f0f2f5;
+            background-color: #fdf2e9;
             color: #333;
             display: flex;
             justify-content: center;
@@ -23,13 +23,12 @@
             background: white;
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.15);
             width: 100%;
-            max-width: 700px;
+            max-width: 750px;
             text-align: center;
-            box-sizing: border-box;
         }
-        h1 { color: #2c3e50; }
+        h1 { color: #d35400; }
         .hidden { display: none !important; }
         
         /* Setup Screen */
@@ -43,7 +42,7 @@
             margin: 10px 0;
         }
         button {
-            background-color: #3498db;
+            background-color: #e67e22; /* Warna orange */
             color: white;
             border: none;
             padding: 12px 25px;
@@ -54,7 +53,7 @@
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
         }
-        button:hover { background-color: #2980b9; }
+        button:hover { background-color: #d35400; }
         
         /* Quiz Screen */
         .header-quiz {
@@ -62,13 +61,13 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
-            border-bottom: 2px solid #ecf0f1;
+            border-bottom: 2px solid #fdebd0;
             padding-bottom: 10px;
         }
         .timer-box {
             font-size: 18px;
             font-weight: bold;
-            color: #e74c3c;
+            color: #c0392b;
             background: #fadbd8;
             padding: 5px 15px;
             border-radius: 20px;
@@ -91,17 +90,16 @@
             gap: 10px;
         }
         .option-btn {
-            background-color: #ecf0f1;
+            background-color: #f8f9f9;
             color: #2c3e50;
             text-align: left;
             padding: 15px;
             font-weight: 400;
             border-radius: 8px;
             line-height: 1.4;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
+            border: 1px solid #e5e7e9;
         }
-        .option-btn:hover { background-color: #d5dbdb; }
+        .option-btn:hover { background-color: #eaeded; }
         .option-btn:disabled { cursor: not-allowed; }
         
         /* Feedback Box */
@@ -118,62 +116,13 @@
         .next-btn:hover { background-color: #27ae60; }
         
         /* Result Screen */
-        .score { font-size: 60px; font-weight: bold; color: #3498db; margin: 20px 0; }
-
-        /* Responsive Mobile */
-        @media (max-width: 600px) {
-            body {
-                padding: 10px;
-            }
-            .container {
-                padding: 15px;
-                border-radius: 10px;
-            }
-            h1 {
-                font-size: 20px;
-            }
-            .question {
-                font-size: 15px;
-            }
-            .option-btn {
-                padding: 12px;
-                font-size: 14px;
-            }
-            button {
-                padding: 10px 18px;
-                font-size: 14px;
-            }
-            .header-quiz {
-                flex-direction: column;
-                gap: 8px;
-                align-items: flex-start;
-            }
-            .timer-box {
-                font-size: 15px;
-            }
-            .progress {
-                font-size: 14px;
-            }
-            .score {
-                font-size: 42px;
-            }
-            .setup-box input {
-                width: 70px;
-                font-size: 14px;
-            }
-            .feedback p {
-                font-size: 13px;
-            }
-            .feedback h3 {
-                font-size: 15px;
-            }
-        }
+        .score { font-size: 60px; font-weight: bold; color: #e67e22; margin: 20px 0; }
     </style>
 </head>
 <body>
 
     <div id="setup-screen" class="container">
-        <h1>Kuis PAI</h1>
+        <h1>Kuis PPKn (130 Soal)</h1>
         <p>Atur waktu per soal (detik):</p>
         <div class="setup-box">
             <input type="number" id="time-input" value="30" min="5" max="120">
@@ -183,7 +132,7 @@
 
     <div id="quiz-screen" class="container hidden">
         <div class="header-quiz">
-            <div class="progress" id="question-progress">Soal 1/25</div>
+            <div class="progress" id="question-progress">Soal 1/130</div>
             <div class="timer-box">⏳ <span id="time-display">30</span>s</div>
         </div>
         <div id="question-text" class="question">Pertanyaan muncul di sini</div>
@@ -197,615 +146,1575 @@
     </div>
 
     <div id="result-screen" class="container hidden">
-        <h1>Kuis Selesai!</h1>
+        <h1>Kuis (130 Soal) Selesai!</h1>
         <p>Skor Akhir Kamu:</p>
-        <div id="final-score" class="score">0 / 50</div>
-        <button onclick="location.reload()">Mulai Lagi dari Awal</button>
+        <div id="final-score" class="score">0 / 30</div>
+        <button onclick="location.reload()">Main Lagi dari Awal</button>
     </div>
 
     <script>
-        // Data 25 Soal Part 1
         const dbQuestions = [
             {
-                question: "Baca dengan seksama penggalan ayat QS. Al Maidah/5:48 berikut! ... فَٱسۡتَبِقُواْ ٱلۡخَيۡرَٰتِۚ ... Arti kata dari kalimat 'Fas-tabiqul khairat' adalah. …",
+                question: "Dalam sidang BPUPKI, terdapat beberapa tokoh yang mengusulkan dasar negara. Jika dibandingkan, gagasan Muhammad Yamin dan Soepomo memiliki perbedaan mendasar yaitu…",
                 options: [
-                    "Kami turunkan kepadamu Al Quran dengan membawa kebenaran", 
-                    "Yaitu kitab-kitab yang diturunkan sebelumnya", 
-                    "Putuskanlah perkara menurut apa yang Allah turunkan", 
-                    "Kami berikan aturan dan jalan yang terang", 
-                    "Maka berlomba-lombalah berbuat kebajikan"
+                    "Yamin menekankan kebangsaan, Soepomo menekankan integralistik",
+                    "Yamin menekankan demokrasi, Soepomo menekankan liberalisme",
+                    "Yamin menekankan sosialisme, Soepomo menekankan kapitalisme",
+                    "Yamin menekankan ketuhanan, Soepomo menekankan persatuan",
+                    "Yamin menekankan ekonomi, Soepomo menekankan politik"
                 ],
-                answerIndex: 4,
-                explanation: "Lafadz 'Fastabiqul khairat' secara harfiah berarti berlomba-lombalah dalam berbuat kebaikan atau kebajikan."
+                answerIndex: 0,
+                explanation: "Muhammad Yamin menitikberatkan pada asas peri kebangsaan, sedangkan Soepomo mengusulkan paham negara kesatuan yang integralistik (bersatu dengan seluruh rakyatnya)."
             },
             {
-                question: "Kekerasan dalam pacaran mencapai posisi kedua terbanyak. Merujuk data tersebut, perintah Allah Swt. dalam Q.S. al-Isra ayat 32 menyimpan banyak hikmah. Berikut ini yang bisa kita lakukan sebagai seorang muslim dalam menghadapi fenomena di atas adalah ....",
+                question: "Pidato Soekarno pada 1 Juni 1945 sangat penting karena…",
                 options: [
-                    "Mengingatkan teman yang berpacaran dengan menghalalkan segala cara", 
-                    "Tetap berpacaran, namun berusaha untuk tidak bertemu secara langsung", 
-                    "Menjauhi komunikasi maupun pergaulan dengan lawan jenis", 
-                    "Menjauhi ikhtilat dan memilih pergaulan yang sehat dan positif", 
-                    "Tidak meninggalkan salat dan selalu berzikir kepada Allah Swt."
+                    "Menjadi dasar berdirinya BPUPKI",
+                    "Mengusulkan lima prinsip yang kemudian dikenal sebagai Pancasila",
+                    "Menetapkan UUD 1945 secara resmi",
+                    "Menyusun Piagam Jakarta",
+                    "Menetapkan proklamasi kemerdekaan"
+                ],
+                answerIndex: 1,
+                explanation: "Pada tanggal 1 Juni 1945, Ir. Soekarno menyampaikan pidato monumental yang pertama kali mengusulkan rumusan lima dasar negara dengan nama Pancasila."
+            },
+            {
+                question: "Soepomo mengusulkan konsep negara integralistik. Jika konsep ini diterapkan tanpa mempertimbangkan hak individu, maka dampak yang mungkin terjadi adalah…",
+                options: [
+                    "Demokrasi semakin kuat",
+                    "Hak asasi manusia terabaikan",
+                    "Negara menjadi lebih liberal",
+                    "Rakyat bebas menentukan pilihan politik",
+                    "Pemerintah tidak memiliki kekuasaan"
+                ],
+                answerIndex: 1,
+                explanation: "Konsep integralistik menekankan kesatuan negara dan rakyat secara total. Jika diterapkan secara mutlak tanpa batasan, hak-hak asasi individu berpotensi besar terabaikan oleh kepentingan negara."
+            },
+            {
+                question: "Soekarno menyebut Pancasila sebagai 'philosophische grondslag'. Hal ini menunjukkan bahwa Pancasila dipandang sebagai…",
+                options: [
+                    "Ideologi politik semata",
+                    "Dasar filsafat dan pandangan hidup bangsa",
+                    "Alat kekuasaan pemerintah",
+                    "Sumber hukum internasional",
+                    "Strategi pembangunan ekonomi"
+                ],
+                answerIndex: 1,
+                explanation: "Philosophische Grondslag berarti fundamen, filsafat, atau dasar pemikiran terdalam yang menjadi landasan berdirinya Indonesia, yang berarti dasar filsafat dan pandangan hidup bangsa."
+            },
+            {
+                question: "Jika Pancasila tidak dijadikan dasar negara, maka kemungkinan yang terjadi adalah…",
+                options: [
+                    "Negara tetap berjalan dengan baik",
+                    "Tidak ada pedoman hukum yang jelas",
+                    "Demokrasi semakin kuat",
+                    "Rakyat lebih sejahtera",
+                    "Pemerintah lebih berkuasa"
+                ],
+                answerIndex: 1,
+                explanation: "Pancasila berkedudukan sebagai sumber dari segala sumber hukum (Grundnorm). Tanpanya, negara kehilangan fondasi dan pedoman hukum yang jelas untuk menyelenggarakan pemerintahan."
+            },
+            {
+                question: "Makna Pancasila sebagai pandangan hidup bangsa adalah…",
+                options: [
+                    "Pedoman nilai dan norma dalam kehidupan sehari-hari",
+                    "Alat politik untuk memenangkan pemilu",
+                    "Sumber hukum internasional",
+                    "Strategi pembangunan ekonomi",
+                    "Pedoman khusus bagi pemerintah"
+                ],
+                answerIndex: 0,
+                explanation: "Sebagai pandangan hidup (Way of Life), Pancasila berfungsi sebagai petunjuk, arah, dan pedoman nilai serta norma bagi masyarakat dalam bersikap di kehidupan sehari-hari."
+            },
+            {
+                question: "Jika sila pertama diabaikan dalam kehidupan berbangsa, maka akibat yang muncul adalah…",
+                options: [
+                    "Muncul sikap intoleransi antarumat beragama",
+                    "Demokrasi semakin kuat",
+                    "Persatuan bangsa semakin kokoh",
+                    "Keadilan sosial semakin merata",
+                    "Hak asasi manusia semakin terlindungi"
+                ],
+                answerIndex: 0,
+                explanation: "Sila pertama 'Ketuhanan Yang Maha Esa' menjamin toleransi dan kebebasan beragama. Mengabaikannya akan merusak kerukunan dan memicu sikap intoleransi antarumat beragama."
+            },
+            {
+                question: "Nilai utama dari sila ketiga adalah persatuan. Contoh penerapan nilai ini dalam kehidupan sehari-hari adalah…",
+                options: [
+                    "Mengutamakan kepentingan pribadi",
+                    "Mengutamakan kepentingan bangsa di atas golongan",
+                    "Menolak musyawarah",
+                    "Mengabaikan hak orang lain",
+                    "Mengutamakan kepentingan ekonomi semata"
+                ],
+                answerIndex: 1,
+                explanation: "Sila ketiga 'Persatuan Indonesia' menuntut setiap warga negara untuk rela berkorban serta menempatkan keselamatan dan kepentingan bangsa di atas kepentingan pribadi/golongan."
+            },
+            {
+                question: "Seorang siswa membantu temannya yang kesulitan belajar tanpa membeda-bedakan suku atau agama. Tindakan tersebut merupakan pengamalan sila…",
+                options: [
+                    "Pertama",
+                    "Kedua",
+                    "Ketiga",
+                    "Keempat",
+                    "Kelima"
+                ],
+                answerIndex: 1,
+                explanation: "Sikap saling membantu atas dasar kemanusiaan dan tidak membeda-bedakan latar belakang (SARA) adalah perwujudan pengakuan persamaan derajat pada Sila Kedua."
+            },
+            {
+                question: "Gotong royong membersihkan lingkungan sekolah mencerminkan pengamalan sila…",
+                options: [
+                    "Kedua",
+                    "Ketiga",
+                    "Keempat",
+                    "Kelima",
+                    "Pertama"
                 ],
                 answerIndex: 3,
-                explanation: "Q.S. Al-Isra ayat 32 melarang mendekati zina. Sikap preventif terbaik adalah menjauhi ikhtilat (campur baur bebas laki-laki dan perempuan) dan memilih pergaulan yang sehat."
+                explanation: "Sikap kekeluargaan dan budaya gotong royong secara eksplisit diamanatkan dalam butir-butir pengamalan Sila Kelima (Keadilan Sosial bagi Seluruh Rakyat Indonesia). Note: Sering juga dikaitkan dengan Sila ke-3 (Persatuan)."
             },
             {
-                question: "Islam sangat menganjurkan untuk memiliki daya pikir yang kritis, meneliti dan mengkaji segala hal yang terkait dengan makhluk ciptaan Allah Swt., sebagaimana hadis 'Tafakkaru fi khalqillah wa la tafakkaru fi dzatillah' yang maksudnya adalah….",
+                question: "Seseorang menolak bermusyawarah dan selalu memaksakan kehendaknya. Perilaku ini bertentangan dengan sila…",
                 options: [
-                    "Berpikirlah atas qadha dan segala takdir-Nya dan jangan mengeluh", 
-                    "Renungkan dan berdzikirlah dengan nama-nama Allah yang indah", 
-                    "Pikirkanlah ciptaan Allah dan jangan memikirkan Dzat-Nya atau Hakikat-Nya", 
-                    "Orang-orang yang berfikir dan berdzikir disebut ulil albab", 
-                    "Biasakannlah berdzikir dengan selalu menyebut al-Asmaul Husna"
-                ],
-                answerIndex: 2,
-                explanation: "Hadis tersebut secara jelas melarang kita memikirkan wujud/Dzat Allah karena akal manusia tidak akan sanggup menjangkaunya, melainkan diperintahkan untuk memikirkan ciptaan-Nya saja."
-            },
-            {
-                question: "Orang-orang yang berakal atau memiliki kemampuan berpikir kritis serta akal budi yang bersih disebut dalam QS. Ali Imron/3:190-191 dengan istilah ulil albab, menurut ayat tersebut ulil albab adalah. …",
-                options: [
-                    "Orang-orang yang senantiasa berdzikir dan berpikir tentang penciptaan langit dan bumi", 
-                    "Orang-orang yang senantiasa berdzikir dalam keadan berdiri, duduk ataupun berbaring", 
-                    "Orang-orang yang mampu menyeimbangkan antara kebutuhan urusan dunia dan urusan akhirat", 
-                    "Orang-orang yang selalu menjaga persatuan dan kebersamaan dalam kehidupan bermasyarakat", 
-                    "Orang-orang yang mementingkan agama, membela agama dan memelihara keberagaman"
-                ],
-                answerIndex: 0,
-                explanation: "Ulil Albab dalam ayat tersebut dicirikan dengan dua hal yang seimbang: senantiasa berdzikir (mengingat Allah) dan tafakkur (berpikir tentang ciptaan-Nya)."
-            },
-            {
-                question: "Prof. Dr. Quraish Shihab mengelompokan kaum musyrikin ke dalam dua golongan pada QS Yunus. Ada yang percaya tetapi menolak karena keras kepala, dan ada yang benar-benar tidak percaya. Penjelasan ini didapatkan dari potongan ayat. …",
-                options: [
-                    "Waminhum man yu'minu bihi waminhum man la yu'minu bihi (Dan di antara mereka ada yang beriman, dan ada yang tidak beriman)", 
-                    "Wa rabbuka a'lamu bil mufsidin", 
-                    "Lii 'amalii walakum 'amalukum", 
-                    "Antum bari-uuna mimmaa a'malu", 
-                    "Wa ana bari-um mimmaa ta'maluun"
-                ],
-                answerIndex: 0,
-                explanation: "Potongan ayat 'Waminhum man yu'minu bihi waminhum man la yu'minu bihi' membagi respon manusia terhadap Al-Qur'an menjadi kelompok yang beriman dan yang menolak beriman."
-            },
-            {
-                question: "Allah Swt. menciptakan manusia berbeda satu dengan yang lain... Islam juga mengajarkan sikap tasamuh. Berikut ini yang merupakan wujud sikap tasamuh adalah. …",
-                options: [
-                    "Bergaul dengan semua teman tanpa membedakan agamanya", 
-                    "Menghina dan menjelek-jelekkan ajaran agama lain", 
-                    "Ikut merayakan hari besar keagamaan umat lain", 
-                    "Tidak memberikan kesempatan untuk melaksanakan ibadah", 
-                    "Mencurigai praktek ibadah orang lain karena berbeda"
-                ],
-                answerIndex: 0,
-                explanation: "Tasamuh berarti toleransi. Wujudnya adalah bergaul dan berbuat baik dalam urusan muamalah sosial tanpa membedakan agama, tanpa harus mengikuti ritual keagamaannya."
-            },
-            {
-                question: "Perhatikan pernyataan: a) Iman kepada Allah, b) Membaca Al-Qur'an, c) Mencintai dan membenci karena Allah, d) Ikhlas dan menjauhi sifat munafik, e) Belajar. Yang merupakan cabang iman dari ranah ma’rifatun bil qolbi (hati) adalah….",
-                options: [
-                    "a) – b) – c)", 
-                    "a) – c) – d)", 
-                    "a) – d) – e)", 
-                    "b) – c) – d)", 
-                    "b) – d) – e)"
-                ],
-                answerIndex: 1,
-                explanation: "Ma'rifatun bil qolbi adalah amalan hati. Iman kepada Allah, mencintai karena Allah, dan ikhlas adalah perbuatan batin/hati. Membaca Al-Qur'an adalah amalan lisan."
-            },
-            {
-                question: "Berdasarkan penjelasan Imam al-Ghazali, hadis tentang menangis dan takut (khauf) kepada Allah berkaitan dengan beberapa hal, KECUALI. …",
-                options: [
-                    "Takut tidak diterimanya taubat dan takut tidak mampu istiqomah", 
-                    "Takut akan mengikuti hawa nafsu dan tertipu duniawi", 
-                    "Takut terperosok dalam maksiat dan siksa kubur", 
-                    "Takut terjebak pada kesibukan yang melalaikan dari Allah", 
-                    "Takut mendapatkan siksaan di dunia dan takut mendapatkan nikmat surga"
-                ],
-                answerIndex: 4,
-                explanation: "Takut mendapatkan nikmat surga bertentangan dengan ajaran Islam. Setiap Muslim dianjurkan untuk sangat berharap (Raja') agar dimasukkan ke surga."
-            },
-            {
-                question: "Ahmad terus menagih utang, namun Bayu terus mengulur-ulur waktu pembayaran padahal ia sudah berjanji. Oleh karena itu berhati-hatilah dengan janji karena bahaya janji adalah….",
-                options: [
-                    "Hidupnya sangat menyenangkan", 
-                    "Hidupnya banyak dipercaya orang", 
-                    "Karirnya akan semakin memuncak", 
-                    "Hidupnya tidak akan dipercayai lagi", 
-                    "Selalu dicari keberadaanya"
+                    "Pertama",
+                    "Kedua",
+                    "Ketiga",
+                    "Keempat",
+                    "Kelima"
                 ],
                 answerIndex: 3,
-                explanation: "Ingkar janji adalah salah satu ciri kemunafikan. Akibat sosial yang paling fatal di dunia adalah hilangnya kepercayaan (trust) dari orang lain."
+                explanation: "Sila Keempat (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan...) menekankan pentingnya musyawarah untuk mencapai mufakat dan larangan untuk memaksakan kehendak kepada orang lain."
             },
             {
-                question: "Pribadi yang bersyukur ditandai menyatunya hati, lisan dan perbuatan. Hikmah dan keuntungan orang yang selalu bersyukur adalah, KECUALI . …",
+                question: "Untuk mengatasi perilaku intoleransi antarumat beragama, langkah yang tepat adalah…",
                 options: [
-                    "Hidupnya jauh lebih produktif", 
-                    "Selalu berbahagia dan bersikap optimis", 
-                    "Menjadi orang yang diistimewakan dan dicintai Allah", 
-                    "Memperoleh surga yang penuh dengan kenikmatan", 
-                    "Hartanya akan selalu bertambah walaupun malas"
-                ],
-                answerIndex: 4,
-                explanation: "Rezeki/harta bertambah adalah janji Allah bagi yang bersyukur, namun kemalasan sangat dicela dalam Islam. Bersyukur dengan perbuatan berarti giat dan rajin berusaha."
-            },
-            {
-                question: "Jika seseorang beribadah tidak lagi didasari keinginan dunia maupun akhirat, melainkan didasari oleh rasa mahabbah (cinta) dan rindu kepada Allah Swt, orang tersebut termasuk dalam kategori ikhlas . …",
-                options: [
-                    "Ikhlas awam", 
-                    "Ikhlas khawas", 
-                    "Ikhlas khawashul khawas", 
-                    "Ikhlas Ridho", 
-                    "Ikhlas saja"
-                ],
-                answerIndex: 2,
-                explanation: "Tingkatan tertinggi adalah Ikhlas Khawashul Khawas (orang yang paling khusus), di mana ibadahnya murni didorong oleh rasa cinta (mahabbah) dan kerinduan kepada Allah, bukan karena surga atau neraka."
-            },
-            {
-                question: "Dari ketiga tipologi golongan manusia (mukmin, kafir, munafik), kategori orang munafik adalah yang paling berbahaya sebab kelompok ini sulit dikenali. Ciri-ciri orang munafik adalah. …",
-                options: [
-                    "Berkata benar", 
-                    "Berdusta", 
-                    "Selalu tepat janji", 
-                    "Dapat dipercaya", 
-                    "Berintegritas"
+                    "Membiarkan perbedaan tanpa solusi",
+                    "Menumbuhkan sikap saling menghormati dan toleransi",
+                    "Mengutamakan kepentingan pribadi",
+                    "Mengabaikan pendidikan nilai",
+                    "Menolak keberagaman"
                 ],
                 answerIndex: 1,
-                explanation: "Dalam hadis, ciri utama munafik ada 3: Jika berbicara ia berdusta, jika berjanji ia ingkar, dan jika diberi amanah ia berkhianat."
+                explanation: "Sesuai dengan nilai Sila Pertama, solusi mengatasi intoleransi adalah dengan menanamkan karakter saling menghormati dan mengembangkan sikap toleransi beragama."
             },
             {
-                question: "Pak Fulan menderita sakit gula, ia menerima musibah ini dengan hati yang ikhlas, sabar dan selalu berdo’a kepada Allah agar penyakitnya diangkat. Dari cerita tersebut Pak Fulan termasuk orang yang memiliki ....",
+                question: "Jika norma kesopanan diabaikan dalam kehidupan sehari-hari, maka dampak yang mungkin terjadi adalah…",
                 options: [
-                    "Qalbun Salim", 
-                    "Mayyit al-qalb", 
-                    "Maridh al-qalb", 
-                    "Qaswat al-qalb", 
-                    "Qalbun mayyitun"
-                ],
-                answerIndex: 0,
-                explanation: "Qalbun Salim berarti 'hati yang selamat/sehat'. Ia menerima ketetapan Allah dengan ikhlas dan tetap berprasangka baik (sabar dan berdoa)."
-            },
-            {
-                question: "Perhatikan pernyataan: 1) Punya ide sekalipun salah harus diwujudkan, 2) Bersikeras melakukan sesuatu, 3) Menuduh ide orang lain buruk, 4) Marah ketika orang membujuk. Dari pernyataan tersebut yang merupakan ciri-ciri keras kepala adalah ....",
-                options: [
-                    "1, 2, 4, dan 5", 
-                    "1, 2, 3, dan 4", 
-                    "2, 3, 4, dan 5", 
-                    "2, 3, dan 4", 
-                    "2, 3, dan 5"
+                    "Masyarakat tetap harmonis",
+                    "Terjadi konflik sosial karena tidak ada penghargaan terhadap orang lain",
+                    "Kehidupan masyarakat semakin tertib",
+                    "Norma hukum tidak berlaku lagi",
+                    "Demokrasi semakin kuat"
                 ],
                 answerIndex: 1,
-                explanation: "Pernyataan 1 hingga 4 menunjukkan keengganan untuk mendengarkan orang lain dan memaksakan ego, yang merupakan definisi sifat keras kepala. Pernyataan 5 (melaksanakan ide bersama) adalah sikap kooperatif."
+                explanation: "Norma kesopanan mengatur tata krama dan pergaulan. Jika diabaikan, akan timbul ketersinggungan yang dapat memicu konflik sosial dalam masyarakat."
             },
             {
-                question: "Allah melarang berbuat tabzir dan isrof juga melarang kikir dan bakhil. Contoh bersikap hemat yang tepat adalah. …",
+                question: "Mengapa norma hukum lebih kuat dibanding norma kesusilaan?",
                 options: [
-                    "Membeli kebutuhan selama sebulan sesuai dana yang dimiliki", 
-                    "Membeli makan satu kali sehari", 
-                    "Bersedekah dua ribu rupiah per hari", 
-                    "Membeli makanan setengah porsi", 
-                    "Memilih jalan kaki padahal memiliki kendaraan"
+                    "Karena norma hukum memiliki sanksi tegas yang mengikat seluruh warga negara",
+                    "Karena norma kesusilaan tidak berlaku di masyarakat",
+                    "Karena norma hukum hanya berlaku di sekolah",
+                    "Karena norma kesusilaan tidak berhubungan dengan perilaku",
+                    "Karena norma hukum hanya berlaku bagi pejabat"
                 ],
                 answerIndex: 0,
-                explanation: "Hemat berarti proporsional, membelanjakan harta sesuai dengan kebutuhan (tidak boros/israf dan tidak pelit/bakhil)."
+                explanation: "Berbeda dengan norma kesusilaan yang sanksinya berupa penyesalan batin, norma hukum bersifat memaksa, dibuat oleh lembaga resmi, dan memiliki sanksi nyata/tegas (seperti denda atau penjara)."
             },
             {
-                question: "Dalam firman-Nya (QS. Al-Baqarah: 264), Allah mengggambarkan perumpamaan bagi orang yang suka berperilaku riya sebagai perbuatan yang merugikan. Perumpamaan itu adalah. …",
+                question: "Jika Indonesia bukan negara hukum, melainkan negara kekuasaan, maka kemungkinan yang terjadi adalah…",
                 options: [
-                    "Seperti batu licin yang di atasnya ada tanah, kemudian ditimpa hujan lebat, lalu bersihlah batu itu", 
-                    "Seperti seseorang yang mengumpulkan kayu bakar kemudian dibakar habis menjadi abu", 
-                    "Seperti air hujan yang menyirami tanaman lalu tumbuh segala macam rumput hijau", 
-                    "Seperti menabur garam pada sebuah kolam dan airnya tetap tawar", 
-                    "Seperti air menetes sedikit demi sedikit lama kelamaan gelas menjadi penuh"
-                ],
-                answerIndex: 0,
-                explanation: "Amal orang riya diumpamakan debu di atas batu licin yang tersapu habis oleh hujan lebat. Tampak subur di mata manusia (ada debunya), tapi tidak memiliki akar dan pahala di mata Allah."
-            },
-            {
-                question: "Rafi suka bergaul dengan teman sekolah lain yang sering tawuran, malas, dan suka bolos, sehingga ia terpengaruh. Faktor penyebab terpengaruhnya Rafi pada perilaku menyimpang disebut. …",
-                options: [
-                    "Juvenile delinquency", 
-                    "Rational choice", 
-                    "Social disorganization", 
-                    "Strain", 
-                    "Defferential association"
-                ],
-                answerIndex: 4,
-                explanation: "Differential association adalah teori di mana seseorang belajar perilaku menyimpang melalui interaksi (pergaulan) dengan orang-orang yang juga menyimpang."
-            },
-            {
-                question: "Penetapan hukum pengharaman khamr tidak sekaligus diharamkan, melainkan bertahap. Tiga tahapan tersebut terdiri. …",
-                options: [
-                    "Tahap penegasan haram – larangan solat saat mabuk – perbuatan dosa besar", 
-                    "Tahap informasi khamr banyak madharat – larangan solat saat mabuk – penegasan khamr haram", 
-                    "Tahap larangan solat saat mabuk – informasi khamr haram – kebiasaan jahiliyah", 
-                    "Tahap kebolehan meminum – tahap larangan – tahap pengharaman", 
-                    "Tahap informasi perbuatan keji – informasi buah anggur – mengharamkan"
+                    "Semua warga negara memiliki kedudukan yang sama di depan hukum",
+                    "Kekuasaan digunakan sewenang-wenang tanpa aturan hukum",
+                    "Peraturan perundang-undangan ditegakkan secara adil",
+                    "Hak asasi manusia terlindungi dengan baik",
+                    "Demokrasi semakin kuat"
                 ],
                 answerIndex: 1,
-                explanation: "Tahapannya sesuai urutan turunnya ayat: 1) QS Al-Baqarah 219 (dosanya lebih besar dari manfaat), 2) QS An-Nisa 43 (larangan mendekati shalat saat mabuk), 3) QS Al-Maidah 90 (haram mutlak)."
+                explanation: "Dalam negara kekuasaan (Machtsstaat), kekuasaan bertindak sebagai panglima. [cite_start]Akibatnya, penguasa dapat bertindak otoriter dan sewenang-wenang karena tidak dibatasi aturan hukum[cite: 494]."
             },
             {
-                question: "Kita harus memiliki adab ketika berinteraksi dengan orang lain saat menggunakan media sosial. Dibawah ini BUKAN merupakan adab menggunakan media sosial adalah. …",
+                question: "Pernyataan “Indonesia adalah negara hukum” berarti… [cite: 498]",
                 options: [
-                    "Menggunakan media social sebagai sarana berbagi kebaikan", 
-                    "Melakukan tabayyun sebelum berita disebarkan", 
-                    "Berbagi informasi atau update status dilandasi dengan sikap riya", 
-                    "Sampaikan informasi dengan benar bukan menyebar hoaks", 
-                    "Hindarilah bahasa yang menyinggung atau menyakiti orang lain"
-                ],
-                answerIndex: 2,
-                explanation: "Sikap riya (pamer/ingin dipuji) adalah penyakit hati yang sangat dilarang dalam Islam, termasuk saat memposting sesuatu di media sosial."
-            },
-            {
-                question: "Hadis: 'Tiga perkara yang apabila terdapat dalam diri seseorang, ia akan merasakan manisnya iman: menjadikan Allah & Rasul lebih dicintainya... membenci kembali kepada kekufuran'. Manakah contoh perilaku yang sesuai?",
-                options: [
-                    "Arman pandai bergaul tapi sering menipu", 
-                    "Firman sangat mencintai Lucy sampai terjerumus zina", 
-                    "Fatma sering berbohong kepada orangtuanya", 
-                    "Baron pernah terjerumus kemaksiatan, saat ini ia bertobat dan istiqomah dalam kebaikan", 
-                    "Panji hanya percaya pada Al qur’an dan menolak ajaran Rasulullah"
-                ],
-                answerIndex: 3,
-                explanation: "Sikap Baron yang bertobat dan istiqomah (membenci kembali kepada kemaksiatan/kekufuran) adalah wujud nyata dari seseorang yang sedang merasakan 'manisnya iman' sesuai hadis tersebut."
-            },
-            {
-                question: "Iman merupakan landasan bagi seorang muslim, Islam adalah bangunannya. Adapun yang menjadi indikator seseorang disebut sebagai muslim adalah. …",
-                options: [
-                    "Hanya mengucapkan dua kalimat syahadat", 
-                    "Melakukan salat lima waktu dengan benar", 
-                    "Menunaikan zakat dalam jumlah yang besar", 
-                    "Melakukan puasa hanya pada bulan Ramadan", 
-                    "Melaksanakan lima perkara yang terangkum dalam rukun Islam"
-                ],
-                answerIndex: 4,
-                explanation: "Identitas dasar seorang Muslim secara praktik (Islam) diukur dari komitmennya menjalankan 5 poin dalam Rukun Islam: Syahadat, Shalat, Zakat, Puasa, dan Haji (bila mampu)."
-            },
-            {
-                question: "Diantara prinsip syari’ah dalam perbankan yang benar dibawah ini adalah. …",
-                options: [
-                    "Pembiayaan dengan prinsip bagi hasil (murabahah)", 
-                    "Prinsip jual beli barang untuk memperoleh keuntungan (muzara’ah)", 
-                    "Pembiayaan dengan prinsip penyertaan modal (musyarakah)", 
-                    "Pembiayaan barang modal dengan sewa murni (tijarah)", 
-                    "Pemindahan hak milik barang dan jasa (ijarah wa iqtina)"
-                ],
-                answerIndex: 2,
-                explanation: "Musyarakah adalah akad kerja sama (penyertaan modal) di mana keuntungannya dibagi sesuai porsi. (Note: Murabahah adalah jual beli, bukan bagi hasil)."
-            },
-            {
-                question: "Hamdan menyisihkan penghasilannya untuk ditabung/dititipkan di bank syariah untuk antisipasi jika sewaktu-waktu diambil kembali. Transaksi perbankan yang dilakukan oleh Hamdan disebut dengan….",
-                options: [
-                    "Wadi’ah", 
-                    "Wakalah", 
-                    "Kafalah", 
-                    "Mudharabah", 
-                    "Musyarakah"
+                    "Semua tindakan pemerintah harus berdasarkan hukum",
+                    "Pemerintah bebas bertindak tanpa aturan",
+                    "Hukum hanya berlaku bagi rakyat kecil",
+                    "Kekuasaan lebih tinggi daripada hukum",
+                    "Hukum hanya berlaku di daerah tertentu"
                 ],
                 answerIndex: 0,
-                explanation: "Wadi'ah adalah akad titipan murni dari satu pihak ke pihak lain (dalam hal ini bank), di mana uang tersebut bisa diambil kapan saja sesuai kesepakatan."
+                explanation: "Negara hukum (Rechtsstaat) berarti segala kewenangan dan tindakan penyelenggara negara harus dibatasi dan didasarkan pada hukum yang berlaku."
             },
             {
-                question: "Kata al-kulliyatul al-khamsah sering disebut dengan maqashid syari’ah yang bermakna. …",
+                question: "Mengapa Pancasila disebut sebagai sumber dari segala sumber hukum?",
                 options: [
-                    "Lima prinsip dasar hukum Islam yang bertujuan mewujudkan kemaslahatan, jika tidak ada akan muncul kemafsadatan", 
-                    "Prinsip dasar yang diwujudkan dalam kaidah wajib, sunah, haram, mubah, makruh", 
-                    "Hukum-hukum muamalah yang dikembangkan mujtahid", 
-                    "Tujuh prinsip toleran dalam beragama", 
-                    "Semua jawaban salah"
+                    "Karena Pancasila menjadi dasar pembentukan peraturan perundang-undangan",
+                    "Karena Pancasila hanya berlaku di sekolah",
+                    "Karena Pancasila tidak berhubungan dengan hukum",
+                    "Karena Pancasila hanya pedoman moral",
+                    "Karena Pancasila hanya berlaku bagi pejabat"
                 ],
                 answerIndex: 0,
-                explanation: "Maqashid syariah (Kulliyatul Khamsah) adalah 5 tujuan utama hukum Islam (menjaga agama, jiwa, akal, keturunan, dan harta) untuk mewujudkan kemaslahatan manusia."
+                explanation: "Artinya, seluruh produk hukum dan peraturan perundang-undangan di Indonesia harus bersumber, dijiwai, dan tidak boleh bertentangan dengan nilai-nilai Pancasila."
             },
             {
-                question: "Menjaga nyawa dijadikan alasan diberlakukannya hukum qisas terhadap perbuatan pidana, atau membedah jenazah ibu demi menyelamatkan bayinya. Ini membuktikan nyawa penting. Dalam istilah maqashid as syari’ah disebut. …",
+                question: "Jika suatu peraturan bertentangan dengan nilai Pancasila, maka akibatnya adalah…",
                 options: [
-                    "Hifzhu al-din", 
-                    "Hifzhu al-nasl", 
-                    "Hifzhu al-nafs", 
-                    "Hifzhu al-mal", 
-                    "Hifzhu al-‘aql"
-                ],
-                answerIndex: 2,
-                explanation: "Hifzhu al-Nafs artinya adalah 'Menjaga Jiwa/Nyawa'. Ini adalah salah satu dari 5 prinsip dasar maqashid syariah."
-            },
-            {
-                question: "Jika ditinjau dari makna istilah, ada beberapa pengertian dakwah, yaitu… KECUALI. …",
-                options: [
-                    "Setiap kegiatan yang mengajak, menyeru untuk beriman kepada Allah", 
-                    "Kegiatan mengajak orang lain ke jalan Allah secara lisan atau perbuatan", 
-                    "Kegiatan mengajak orang-orang untuk mengamalkan ajaran Islam", 
-                    "Seruan atau ajakan kepada keinsafan agar keadaannya lebih baik", 
-                    "Menyampaikan pesan kebaikan dan memaksakan kehendak dengan sikap intoleran"
-                ],
-                answerIndex: 4,
-                explanation: "Dakwah dalam Islam tidak pernah mengajarkan pemaksaan kehendak atau sikap intoleran, melainkan harus dilakukan dengan hikmah dan cara yang baik."
-            },
-            {
-                question: "Berdasarkan terjemah Q.S. an-Nahl/16: 125, terdapat tiga metode dakwah yaitu. …",
-                options: [
-                    "Dakwah dengan cara hikmah, mauidzatul hasanah dan mujadalah", 
-                    "Dakwah dengan cara bijaksana, nasihat yang baik dan memaksakan kehendak", 
-                    "Dakwah dengan cara hikmah, pelajaran hidup dan debat kusir", 
-                    "Dakwah dengan cara keteladanan, perbuatan dan tukar pikiran", 
-                    "Dakwah dengan cara amar ma’ruf nahi munkar"
-                ],
-                answerIndex: 0,
-                explanation: "Tiga metode dakwah di ayat ini adalah: Hikmah (kebijaksanaan), Mauidzatul Hasanah (pengajaran/nasihat yang baik), dan Mujadalah (berdebat/berdiskusi dengan cara yang terbaik)."
-            },
-            {
-                question: "Ikatan lahir batin antara seorang laki-laki dan perempuan untuk hidup bersama dalam suatu rumah tangga melalui akad... Narasi tersebut merupakan pengertian dari. …",
-                options: [
-                    "Pengertian pernikahan", 
-                    "Tujuan pernikahan", 
-                    "Rukun pernikahan", 
-                    "Syarat-syarat pernikahan", 
-                    "Hikmah pernikahan"
-                ],
-                answerIndex: 0,
-                explanation: "Narasi tersebut mendeskripsikan pengertian/definisi pernikahan secara syariat, yang meliputi ikatan lahir batin yang sah melalui akad."
-            },
-            {
-                question: "Sumber hukum Islam terdiri dari Al Qur’an, Hadis dan Ijtihad. Pengertian dari Ijtihad adalah. …",
-                options: [
-                    "Kumpulan firman Allah yang diturunkan kepada nabi Muhammad", 
-                    "Segala ucapan, perbuatan dan ketetapan nabi Muhammad", 
-                    "Mencurahkan segenap pikiran untuk menetapkan suatu hukum yang tidak terdapat dalam Al Qur’an dan Hadis", 
-                    "Kesepakatan para mujtahid dalam menentukan hukum syara", 
-                    "Menetapkan hukum dengan membandingkan dengan kejadian lain"
-                ],
-                answerIndex: 2,
-                explanation: "Ijtihad adalah usaha sungguh-sungguh para ulama (mencurahkan pikiran) untuk mencari jawaban hukum yang spesifiknya tidak tercantum langsung dalam Al-Qur'an dan Hadis."
-            },
-            {
-                question: "Jalur masuknya Islam ke Nusantara dari Arab masuk dari dua rute, salah satu rute yang benar adalah. …",
-                options: [
-                    "Jalur Barat, dengan rute dari Arab (Mekah dan Madinah), Damaskus, Bagdad, Gujarat, Srilangka, hingga Nusantara", 
-                    "Jalur Timur, dengan rute dari Arab, Yaman, Gujarat, Srilangka, hingga Nusantara", 
-                    "Jalur selatan, dengan rute dari Arab, Yaman, Gujarat, Srilangka, hingga Nusantara", 
-                    "Jalur Tenggara, dengan rute dari Arab, Yaman, Gujarat...", 
-                    "Jalur selatan, dengan rute dari Arab, Damaskus, Bagdad..."
-                ],
-                answerIndex: 0,
-                explanation: "Rute utara/barat penyebaran Islam melewati pusat kekhalifahan di Damaskus (Suriah) dan Baghdad (Irak), lalu ke Gujarat (India), Srilangka, lalu ke Nusantara."
-            },
-            {
-                question: "Strategi dakwah yang digunakan para ulama agar Islam dapat diterima dengan damai di Nusantara adalah melalui. …",
-                options: [
-                    "Pernikahan, Perdagangan, Kesenian, Perjanjian dan Bela diri", 
-                    "Pernikahan, Pendidikan, Permainan, Perjanjian dan Peperangan", 
-                    "Pendidikan, Perdagangan, Tasawuf, Penjajahan dan Bujukan", 
-                    "Perdagangan, Pernikahan, Pendidikan, Kesenian, Tasawuf dan Politik", 
-                    "Perdagangan, Peperangan, Pendidikan dan Politik kekuasaan"
-                ],
-                answerIndex: 3,
-                explanation: "Saluran Islamisasi di Nusantara dilakukan dengan damai melalui 6 jalur utama: Perdagangan, Perkawinan, Pendidikan (Pesantren), Tasawuf, Kesenian, dan Politik (melalui raja-raja)."
-            },
-            {
-                question: "Para wali tidak menyebarkan ajaran Islam dengan mengusik tradisi asli masyarakat Nusantara, bahkan memperkuatnya dengan cara Islami. Langkah strategis dakwah ini disebut. ...",
-                options: [
-                    "Tadrij", 
-                    "Tarikh", 
-                    "Adamul Haraj", 
-                    "Mujadilah", 
-                    "Bil lisan"
-                ],
-                answerIndex: 0,
-                explanation: "Tadrij (bertahap) dan Adamul Haraj (tidak menyulitkan) adalah prinsip dakwah Wali Songo. Pendekatan akulturasi budaya tanpa merusak tradisi ini merupakan bentuk dari Tadrij."
-            },
-            {
-                question: "Disaat jayanya kerajaan-kerajaan Islam, peran ulama sangat menonjol sekali dalam pemerintahan. Adapun perannya yang paling penting adalah …",
-                options: [
-                    "Duduk menemani para pemimpin yang membidangi pemerintahan", 
-                    "Berbeda-beda peran sesuai wilayah atau daerah yang dikuasai", 
-                    "Menjadi penasehat di bidang keagamaan bagi kerajaan", 
-                    "Mempengaruhi pemimpin agar menegakkan aturan", 
-                    "Mengembalikan aturan bernegara yang menyimpang"
-                ],
-                answerIndex: 2,
-                explanation: "Di kerajaan Islam (seperti Demak atau Mataram), Ulama memiliki peran strategis sebagai penasehat spiritual dan hukum (Mufti) bagi Sultan/Raja."
-            },
-            {
-                question: "Berikut pernyataan yang TIDAK SESUAI dengan kiprah Syekh Nawawi al Bantani sebagai sosok yang dapat dijadikan teladan adalah. …",
-                options: [
-                    "Produktif dalam berkarya", 
-                    "Gigih dalam menuntut ilmu", 
-                    "Gemar membaca dan menulis", 
-                    "Hanya berteman dengan ulama", 
-                    "Jiwa patriotism dan cinta tanah air"
-                ],
-                answerIndex: 3,
-                explanation: "Beliau adalah sosok ulama yang merangkul banyak kalangan, tidak eksklusif (tidak 'hanya' berteman dengan ulama saja)."
-            },
-            {
-                question: "Keberhasilan Mbah Sholeh Darat dalam mendidik mencetak kader dakwah dibuktikan dengan muridnya, yaitu KH Ahmad Dahlan yang merupakan pendiri organisasi….",
-                options: [
-                    "Serikat Islam", 
-                    "Serikat Dagang Islam", 
-                    "Muhammadiyah", 
-                    "Nahdhatul Ulama", 
-                    "Persatuan Islam"
-                ],
-                answerIndex: 2,
-                explanation: "KH Ahmad Dahlan adalah tokoh pendiri persyarikatan Muhammadiyah (1912), sedangkan KH Hasyim Asy'ari (yang juga murid Mbah Sholeh Darat) adalah pendiri NU."
-            },
-            {
-                question: "Pertumbuhan umat Islam di dunia melahirkan ilmuwan muslim, salah satunya di Pakistan. Tokoh pembaharuan muslim yang terkenal dari sana adalah. …",
-                options: [
-                    "Muhammad Iqbal", 
-                    "Ibnu Sina", 
-                    "Elijah Muhammad", 
-                    "Muhammad Sidiq", 
-                    "Bani Umayyah"
-                ],
-                answerIndex: 0,
-                explanation: "Muhammad Iqbal adalah penyair, filsuf, dan tokoh pembaharu Islam yang sangat terkenal yang juga menjadi penggagas berdirinya negara Pakistan."
-            },
-            {
-                question: "Di bawah ini BUKAN merupakan faktor berdirinya organisasi Islam Muhammadiyah adalah. …",
-                options: [
-                    "Umat islam tidak memegang teguh Al Qur’an dan Sunnah (tumbuhnya syirik, bid’ah)", 
-                    "Ketiadaan persatuan dan kesatuan diantara umat islam", 
-                    "Keberhasilan lembaga-lembaga pendidikan Islam yang tersebar diseluruh negeri", 
-                    "Banyak umat islam yang hidup dalam fanatisme sempit dan taqlid buta", 
-                    "Kesadaran akan bahaya yang mengancam kehidupan umat islam dari luar"
-                ],
-                answerIndex: 2,
-                explanation: "Justru pada masa itu lembaga pendidikan Islam dianggap masih sangat tradisional dan tertinggal, sehingga KH Ahmad Dahlan mendirikan Muhammadiyah untuk memodernisasi pendidikan."
-            },
-            {
-                question: "Dalam bahasa Arab, arti dari kata 'Musibah' adalah….",
-                options: [
-                    "Kesenangan", 
-                    "Kesedihan", 
-                    "Ujian dari Allah", 
-                    "Segala yang menimpa, baik kesenangan maupun kesusahan", 
-                    "Kematian"
-                ],
-                answerIndex: 3,
-                explanation: "Asal kata musibah adalah 'ashaba' yang berarti mengenai atau menimpa. Dalam Islam, hal baik (kesenangan) maupun buruk (kesusahan) yang menimpa kita disebut musibah/ujian."
-            },
-            {
-                question: "Dalam Q.S. al-Baqarah/2: 155, Allah menyatakan akan menguji hamba-Nya dengan beberapa hal, yaitu...",
-                options: [
-                    "Ketakutan, kelaparan, dan kekurangan harta", 
-                    "Hanya ketakutan", 
-                    "Hanya kesenangan", 
-                    "Kesedihan dan kematian", 
-                    "Harta dan kebanggaan"
-                ],
-                answerIndex: 0,
-                explanation: "Ayat 155 menyebutkan 5 ujian secara spesifik: Ketakutan, kelaparan, kekurangan harta, kekurangan jiwa, dan kekurangan buah-buahan."
-            },
-            {
-                question: "Bagaimana contoh pelaksanaan 'makna sabar' dalam melaksanakan ketaatan kepada Allah Swt.?",
-                options: [
-                    "Menyebarkan kebencian", 
-                    "Menahan diri dari perbuatan baik", 
-                    "Bersikap pasif dalam mengajak orang lain beribadah", 
-                    "Berusaha dengan sabar mengajak keluarga untuk melakukan ketaatan, seperti salat", 
-                    "Menghindari interaksi dengan orang lain"
-                ],
-                answerIndex: 3,
-                explanation: "Sabar dalam ketaatan berarti konsisten dan teguh (tidak menyerah) dalam beribadah dan mengajak pada kebaikan meskipun terasa berat."
-            },
-            {
-                question: "Jenis sabar ketika seseorang diharapkan untuk menahan diri dari kemaksiatan, seperti ghibah dan bullying, adalah….",
-                options: [
-                    "Sabar dalam melaksanakan ketaatan", 
-                    "Sabar dalam menjauhi kemaksiatan", 
-                    "Sabar dalam menerima takdir Allah", 
-                    "Sabar dalam menghadapi ujian hidup", 
-                    "Sabar dalam berdoa kepada Allah"
+                    "Peraturan tetap berlaku",
+                    "Peraturan harus dicabut atau diperbaiki",
+                    "Peraturan semakin kuat",
+                    "Peraturan tidak berpengaruh pada masyarakat",
+                    "Peraturan hanya berlaku di daerah tertentu"
                 ],
                 answerIndex: 1,
-                explanation: "Karena ghibah dan bullying adalah dosa (maksiat), maka menahan diri dari perilaku tersebut masuk kategori sabar menjauhi kemaksiatan."
+                explanation: "Pancasila adalah norma dasar (Grundnorm). Apabila ada peraturan di bawahnya yang bertentangan secara material, maka peraturan tersebut dapat diuji materiil (judicial review) untuk dicabut atau diperbaiki."
             },
             {
-                question: "Apa arti kata Islam secara etimologi (bahasa)?",
+                question: "Dalam hierarki peraturan perundang-undangan, kedudukan UUD 1945 adalah…",
                 options: [
-                    "Ketaatan dan kepatuhan", 
-                    "Kesuksesan dan kebahagiaan", 
-                    "Keselamatan dan kedamaian", 
-                    "Ketulusan dan kejujuran", 
-                    "Semua jawaban benar"
+                    "Di bawah Peraturan Pemerintah",
+                    "Sebagai hukum tertinggi di Indonesia",
+                    "Sama dengan Peraturan Daerah",
+                    "Lebih rendah dari Undang-Undang",
+                    "Sama dengan Peraturan Presiden"
                 ],
-                answerIndex: 2,
-                explanation: "Etimologi Islam berasal dari kata 'salima' yang berarti selamat, damai, dan sejahtera."
+                answerIndex: 1,
+                explanation: "Berdasarkan UU No. 12 Tahun 2011, UUD NRI Tahun 1945 menempati puncak/hierarki tertinggi dalam tata urutan perundang-undangan nasional."
             },
             {
-                question: "Siapa yang disebut dengan istilah 'Muhsin'?",
+                question: "Jika sebuah Peraturan Daerah bertentangan dengan Undang-Undang, maka yang berlaku adalah…",
                 options: [
-                    "Orang yang berbuat baik", 
-                    "Orang yang beribadah", 
-                    "Orang yang berpuasa", 
-                    "Orang yang memberi zakat", 
-                    "Orang yang melakukan haji"
+                    "Peraturan Daerah",
+                    "Undang-Undang",
+                    "Keputusan Kepala Daerah",
+                    "Peraturan Desa",
+                    "Peraturan Menteri"
+                ],
+                answerIndex: 1,
+                explanation: "Berlaku asas 'Lex Superior Derogat Legi Inferiori', yaitu hukum yang kedudukannya lebih tinggi (Undang-Undang) akan mengesampingkan hukum yang lebih rendah (Perda)."
+            },
+            {
+                question: "Siapa pihak yang berwenang mengajukan rancangan undang-undang (RUU)?",
+                options: [
+                    "Presiden dan DPR",
+                    "Mahkamah Agung",
+                    "Masyarakat umum",
+                    "Gubernur",
+                    "Kepala Desa"
                 ],
                 answerIndex: 0,
-                explanation: "Muhsin secara bahasa berarti orang yang berbuat kebaikan (ihsan)."
+                explanation: "Sesuai UUD 1945 Pasal 5 ayat (1) untuk Presiden, dan Pasal 20 ayat (1) untuk DPR, keduanya memiliki kewenangan legislasi untuk mengajukan dan membahas RUU."
             },
             {
-                question: "Ihsan terbagi menjadi dua macam, yaitu….",
+                question: "DPR dan Presiden tidak menyetujui rancangan undang-undang, maka…",
                 options: [
-                    "Ihsan dalam harta dan jiwa", 
-                    "Ihsan dalam ibadah dan kepada semua pemberian Allah", 
-                    "Ihsan dalam doa dan amal", 
-                    "Ihsan kepada orang tua dan masyarakat", 
-                    "Ihsan dalam hati dan akhlak"
+                    "RUU otomatis berlaku",
+                    "RUU tidak dapat disahkan menjadi undang-undang",
+                    "RUU tetap berlaku di daerah tertentu",
+                    "RUU langsung menjadi peraturan pemerintah",
+                    "RUU tetap berlaku sebagai peraturan desa"
                 ],
                 answerIndex: 1,
-                explanation: "Ihsan dibagi menjadi dua garis besar: Ihsan dalam ibadah (menyembah Allah seolah melihat-Nya) dan Ihsan dalam bermuamalah (berbuat baik atas semua kenikmatan dari Allah kepada sesama makhluk)."
+                explanation: "Sesuai UUD 1945 Pasal 20 ayat (3), jika suatu RUU tidak mendapat persetujuan bersama dari DPR dan Presiden, maka RUU itu tidak boleh diajukan lagi dalam persidangan DPR masa itu."
             },
             {
-                question: "Apa yang dimaksud dengan 'Insan Kamil'?",
+                question: "Mengapa kesadaran hukum penting bagi masyarakat?",
                 options: [
-                    "Manusia biasa", 
-                    "Manusia kaya raya", 
-                    "Manusia yang sempurna dalam iman dan amal", 
-                    "Manusia yang pandai berbicara", 
-                    "Manusia yang populer"
-                ],
-                answerIndex: 2,
-                explanation: "Insan kamil adalah konsep manusia paripurna/sempurna, yang memiliki keselarasan utuh antara akal, iman, dan amal perbuatannya."
-            },
-            {
-                question: "Menurut Ali Bin Abi Thalib, bagaimana iman itu terlihat di dalam hati?",
-                options: [
-                    "Seperti asap", 
-                    "Seperti air", 
-                    "Seperti sinar yang putih", 
-                    "Seperti kegelapan", 
-                    "Seperti debu"
-                ],
-                answerIndex: 2,
-                explanation: "Sahabat Ali bin Abi Thalib pernah mengibaratkan iman di dalam hati itu seperti titik cahaya/sinar putih yang akan semakin membesar jika amal ibadahnya bertambah."
-            },
-            {
-                question: "Mengapa iman, Islam, dan Ihsan saling terkait?",
-                options: [
-                    "Karena semua adalah bagian dari akhlak", 
-                    "Karena iman menjadi pondasi Islam", 
-                    "Karena ihsan tidak ada tanpa iman", 
-                    "Karena semua itu penting dalam kehidupan", 
-                    "Semua jawaban benar"
-                ],
-                answerIndex: 4,
-                explanation: "Ketiganya adalah kesatuan ajaran agama. Iman sebagai pondasi, Islam sebagai bangunannya, dan Ihsan sebagai atap/kesempurnaannya (akhlak). Semuanya tidak bisa dipisahkan."
-            },
-            {
-                question: "Hukum bacaan tajwid pada lafadz 'بَٰطِلٗا' (bathilan) apabila diwaqafkan (berhenti dibaca) di akhir kalimat adalah...",
-                options: [
-                    "Mad Thobi’iy", 
-                    "Mad Iwad", 
-                    "Idhgom Bigunah", 
-                    "Alif lam syamsiyah", 
-                    "Ikhfa"
+                    "Agar masyarakat tidak takut pada aparat",
+                    "Agar masyarakat mematuhi hukum tanpa paksaan",
+                    "Agar hukum hanya berlaku bagi pejabat",
+                    "Agar hukum tidak perlu ditegakkan",
+                    "Agar hukum hanya berlaku di sekolah"
                 ],
                 answerIndex: 1,
-                explanation: "Fathatain (tanwin fathah) yang berada di akhir kalimat dan diwaqafkan (berhenti dibaca) akan berubah menjadi bacaan panjang 2 harakat yang disebut Mad Iwad (dibaca 'bathilaa')."
+                explanation: "Kesadaran hukum berarti masyarakat patuh karena paham bahwa hukum itu penting untuk ketertiban bersama, sehingga mereka taat dengan sendirinya tanpa perlu dipaksa."
             },
             {
-                question: "Tafsir QS. Ibrahim/14:9: Kaum Nabi Nuh, Ad, dan Tsamud menutupkan tangannya ke mulutnya dengan penuh kebencian dan penolakan kepada Rasul. Sambil berkata. …",
+                question: "Budaya hukum yang baik tercermin dari…",
                 options: [
-                    "Sesungguhnya kami tidak percaya sama sekali akan bukti bahwa kamu diutus kepada kami...", 
-                    "Hakikat hidup di dunia ditandai oleh keniscayaan adanya cobaan...", 
-                    "Tidaklah seorang muslim ditimpa suatu musibah lalu ia mengingatnya...", 
-                    "Sesungguhnya kami tidak mengingkari apa-apa yang diperintahkan...", 
-                    "Ya Allah, berikanlah pahala ketika musibah menimpa diri kami..."
+                    "Masyarakat mematuhi hukum karena takut dihukum",
+                    "Masyarakat mematuhi hukum karena kesadaran dan tanggung jawab",
+                    "Masyarakat melanggar hukum untuk kepentingan pribadi",
+                    "Masyarakat tidak peduli terhadap aturan",
+                    "Masyarakat hanya taat hukum di sekolah"
+                ],
+                answerIndex: 1,
+                explanation: "Budaya hukum yang sehat dicirikan dengan adanya ketaatan hukum yang muncul dari tanggung jawab moral dan kesadaran internal, bukan sekadar menghindari hukuman aparat."
+            },
+            {
+                question: "Jika masyarakat tidak taat hukum, maka dampak yang terjadi adalah…",
+                options: [
+                    "Kehidupan masyarakat semakin tertib",
+                    "Terjadi kekacauan dan ketidakadilan",
+                    "Hak asasi manusia terlindungi",
+                    "Demokrasi semakin kuat",
+                    "Pemerintah semakin berkuasa"
+                ],
+                answerIndex: 1,
+                explanation: "Hukum berfungsi untuk mengatur keadilan dan ketertiban masyarakat. Jika hukum dilanggar massal, yang terjadi adalah anarki, kekacauan, dan hilangnya keadilan sosial."
+            },
+            {
+                question: "Perilaku taat hukum dalam kehidupan berbangsa dan bernegara ditunjukkan dengan…",
+                options: [
+                    "Membayar pajak tepat waktu",
+                    "Melanggar aturan lalu lintas",
+                    "Mengabaikan peraturan sekolah",
+                    "Menolak musyawarah",
+                    "Mengutamakan kepentingan pribadi"
                 ],
                 answerIndex: 0,
-                explanation: "Ayat ini menceritakan arogansi kaum-kaum terdahulu yang tidak percaya pada ajaran tauhid para Rasul dan meragukan kerasulan mereka."
+                explanation: "Membayar pajak adalah kewajiban hukum konstitusional warga negara (Pasal 23A UUD 1945) yang berkontribusi langsung pada kelangsungan hidup bernegara."
             },
             {
-                question: "Istilah akhlak tercela (madzmumah) di antaranya adalah Tahawwur dan Ittiba’ al-Hawa. Apa arti dari 'Ittiba’ al-Hawa'?",
+                question: "Contoh perilaku taat konstitusi adalah…",
                 options: [
-                    "Membabi buta", 
-                    "Memperturutkan nafsu", 
-                    "Temperamental", 
-                    "Pengecut", 
-                    "Murah hati"
+                    "Mengikuti pemilu sesuai aturan yang berlaku",
+                    "Menolak hasil pemilu dengan cara anarkis",
+                    "Mengabaikan hak pilih",
+                    "Melanggar aturan kampanye",
+                    "Mengutamakan kepentingan pribadi dalam pemilu"
+                ],
+                answerIndex: 0,
+                explanation: "Pemilu diatur tata caranya dalam konstitusi (UUD 1945). Mengikuti pemilu secara Luber Jurdil adalah bentuk nyata ketaatan terhadap konstitusi."
+            },
+            {
+                question: "Mengapa mengikuti upacara bendera di sekolah termasuk perilaku taat konstitusi?",
+                options: [
+                    "Karena mencerminkan penghormatan terhadap simbol negara",
+                    "Karena hanya kewajiban siswa",
+                    "Karena tidak ada hubungannya dengan konstitusi",
+                    "Karena sekadar tradisi",
+                    "Karena hanya berlaku di sekolah"
+                ],
+                answerIndex: 0,
+                explanation: "Bendera Merah Putih diatur khusus sebagai simbol negara dalam Pasal 35 UUD 1945. Menghormati bendera berarti melaksanakan penghormatan pada aturan konstitusi."
+            },
+            {
+                question: "Semboyan Bhinneka Tunggal Ika berasal dari kitab Sutasoma karya Mpu Tantular. Jika semboyan ini tidak dijadikan pedoman bangsa, maka kemungkinan yang terjadi adalah…",
+                options: [
+                    "Masyarakat tetap bersatu meski berbeda",
+                    "Muncul konflik karena perbedaan tidak dihargai",
+                    "Persatuan bangsa semakin kuat",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi"
                 ],
                 answerIndex: 1,
-                explanation: "Ittiba' (mengikuti) al-Hawa (hawa nafsu) berarti sikap yang selalu menuruti keinginan hawa nafsu secara berlebihan. (Sedangkan Tahawwur berarti membabi buta)."
+                explanation: "Indonesia adalah negara majemuk. Semboyan Bhinneka Tunggal Ika berfungsi merekatkan keberagaman. Tanpanya, masyarakat rentan terpecah belah oleh isu perbedaan SARA."
+            },
+            {
+                question: "Makna semboyan Bhinneka Tunggal Ika sebagai modal sosial adalah…",
+                options: [
+                    "Menjadi dasar hukum tertinggi",
+                    "Menjadi pedoman dalam mengelola keberagaman untuk memperkuat persatuan",
+                    "Menjadi alat politik untuk memenangkan pemilu",
+                    "Menjadi simbol budaya semata",
+                    "Menjadi strategi pembangunan ekonomi"
+                ],
+                answerIndex: 1,
+                explanation: "Sebagai modal sosial, Bhinneka Tunggal Ika adalah nilai luhur yang digunakan sebagai energi dan pedoman untuk mengelola keberagaman menjadi kekuatan pemersatu bangsa."
+            },
+            {
+                question: "Jika masyarakat tidak membangun harmoni dalam keberagaman, maka dampak yang mungkin terjadi adalah…",
+                options: [
+                    "Muncul sikap intoleransi dan perpecahan",
+                    "Persatuan bangsa semakin kokoh",
+                    "Demokrasi semakin kuat",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Pembangunan semakin merata"
+                ],
+                answerIndex: 0,
+                explanation: "Keberagaman yang tidak dibarengi harmoni akan menimbulkan gesekan, prasangka, intoleransi, yang berujung pada perpecahan masyarakat."
+            },
+            {
+                question: "Langkah yang tepat untuk membangun harmoni dalam keberagaman adalah…",
+                options: [
+                    "Mengutamakan kepentingan pribadi",
+                    "Menghargai perbedaan dan menjunjung toleransi",
+                    "Menolak musyawarah",
+                    "Mengabaikan hak orang lain",
+                    "Mengutamakan kepentingan golongan tertentu"
+                ],
+                answerIndex: 1,
+                explanation: "Toleransi dan penghargaan terhadap hak-hak kelompok lain adalah kunci utama terciptanya harmoni dalam masyarakat multikultural."
+            },
+            {
+                question: "Mengapa gotong royong dianggap sebagai perwujudan sistem ekonomi Pancasila?",
+                options: [
+                    "Karena gotong royong mencerminkan kerja sama untuk mencapai kesejahteraan bersama",
+                    "Karena gotong royong hanya berlaku di pedesaan",
+                    "Karena gotong royong tidak berhubungan dengan ekonomi",
+                    "Karena gotong royong hanya tradisi budaya",
+                    "Karena gotong royong hanya berlaku di sekolah"
+                ],
+                answerIndex: 0,
+                explanation: "Sistem ekonomi Pancasila didasarkan pada asas kekeluargaan (Pasal 33 UUD 1945). Gotong royong adalah bentuk konkret dari kerja sama demi kesejahteraan komunal, bukan keuntungan individual."
+            },
+            {
+                question: "Jika masyarakat mengabaikan nilai gotong royong dalam kehidupan ekonomi, maka akibat yang terjadi adalah…",
+                options: [
+                    "Kesejahteraan merata",
+                    "Muncul kesenjangan sosial dan ketidakadilan",
+                    "Persatuan bangsa semakin kuat",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi"
+                ],
+                answerIndex: 1,
+                explanation: "Tanpa semangat gotong royong (kerja sama yang berkeadilan), sistem ekonomi akan dikuasai oleh segelintir orang yang kuat secara modal (kapitalisme murni), yang melahirkan kesenjangan tajam."
+            },
+            {
+                question: "Seorang siswa menuntut hak untuk belajar dengan tenang, tetapi ia sering mengganggu teman di kelas. Sikap tersebut menunjukkan…",
+                options: [
+                    "Ia sudah melaksanakan kewajiban dengan baik",
+                    "Ia menuntut hak tanpa melaksanakan kewajiban",
+                    "Ia tidak memiliki hak sebagai siswa",
+                    "Ia hanya melaksanakan kewajiban di rumah",
+                    "Ia hanya melaksanakan kewajiban di sekolah"
+                ],
+                answerIndex: 1,
+                explanation: "Hak dan kewajiban ibarat dua sisi koin. Menuntut lingkungan tenang (hak) berarti harus bersikap tenang dan tidak mengganggu orang lain (kewajiban)."
+            },
+            {
+                question: "Mengapa hak dan kewajiban warga negara harus seimbang?",
+                options: [
+                    "Agar tercipta kehidupan yang adil dan tertib",
+                    "Agar warga negara bebas melakukan apa saja",
+                    "Agar kewajiban lebih diutamakan daripada hak",
+                    "Agar hak selalu lebih penting daripada kewajiban",
+                    "Agar pemerintah lebih berkuasa"
+                ],
+                answerIndex: 0,
+                explanation: "Keseimbangan hak dan kewajiban akan mencegah terjadinya pelanggaran terhadap orang lain sehingga menciptakan masyarakat yang tertib, adil, dan harmonis."
+            },
+            {
+                question: "Jika warga negara tidak melaksanakan perannya dalam menjaga persatuan, maka dampak yang terjadi adalah…",
+                options: [
+                    "Persatuan bangsa semakin kuat",
+                    "Muncul perpecahan dan konflik sosial",
+                    "Demokrasi semakin berkembang",
+                    "Hak warga negara semakin terlindungi",
+                    "Pembangunan semakin merata"
+                ],
+                answerIndex: 1,
+                explanation: "Menjaga persatuan butuh peran aktif seluruh warga negara. Jika diabaikan, isu-isu SARA dan konflik kelompok akan mudah memicu perpecahan."
+            },
+            {
+                question: "Peran utama warga negara dalam kehidupan berbangsa adalah…",
+                options: [
+                    "Menjaga persatuan dan kesatuan bangsa",
+                    "Mengutamakan kepentingan pribadi",
+                    "Mengabaikan aturan hukum",
+                    "Menolak musyawarah",
+                    "Mengutamakan kepentingan golongan"
+                ],
+                answerIndex: 0,
+                explanation: "Peran paling mendasar dan terpenting bagi warga negara untuk menjamin eksistensi negara adalah dengan menjaga persatuan dan kesatuan NKRI."
+            },
+            {
+                question: "Mengapa sistem pertahanan Indonesia disebut sistem pertahanan rakyat semesta?",
+                options: [
+                    "Karena hanya TNI yang terlibat",
+                    "Karena seluruh warga negara berperan dalam menjaga keamanan",
+                    "Karena hanya pemerintah yang bertanggung jawab",
+                    "Karena pertahanan hanya berlaku di daerah tertentu",
+                    "Karena hanya berlaku di masa perang"
+                ],
+                answerIndex: 1,
+                explanation: "Sishankamrata (Sistem Pertahanan dan Keamanan Rakyat Semesta) melibatkan TNI dan Polri sebagai kekuatan utama, serta seluruh warga negara sebagai kekuatan pendukung."
+            },
+            {
+                question: "Jika masyarakat tidak ikut serta dalam sistem pertahanan semesta, maka akibatnya adalah…",
+                options: [
+                    "Pertahanan negara tetap kuat",
+                    "Pertahanan negara menjadi lemah",
+                    "Pertahanan negara tidak berubah",
+                    "Pertahanan negara semakin maju",
+                    "Pertahanan negara semakin kokoh"
+                ],
+                answerIndex: 1,
+                explanation: "Kekuatan utama sishankamrata terletak pada kemanunggalan (kesatuan) TNI, Polri, dan rakyat. Tanpa partisipasi rakyat, kekuatan pertahanan akan pincang/lemah."
+            },
+            {
+                question: "Posisi strategis Indonesia dalam hubungan antarbangsa ditunjukkan dengan…",
+                options: [
+                    "Letak geografis di jalur perdagangan internasional",
+                    "Tidak memiliki hubungan dengan negara lain",
+                    "Mengabaikan kerja sama internasional",
+                    "Menutup diri dari dunia luar",
+                    "Hanya berhubungan dengan negara tetangga"
+                ],
+                answerIndex: 0,
+                explanation: "Indonesia terletak di posisi silang (antara dua benua dan dua samudera) yang menjadikannya jalur utama lalu lintas perdagangan dan pelayaran dunia."
+            },
+            {
+                question: "Jika Indonesia tidak aktif dalam hubungan antarbangsa, maka dampak yang terjadi adalah…",
+                options: [
+                    "Indonesia semakin maju dalam perdagangan",
+                    "Indonesia terisolasi dan tertinggal dalam perkembangan global",
+                    "Indonesia semakin kuat dalam diplomasi",
+                    "Indonesia semakin dihormati dunia",
+                    "Indonesia semakin berperan dalam PBB"
+                ],
+                answerIndex: 1,
+                explanation: "Di era globalisasi, tidak ada negara yang bisa hidup mandiri sepenuhnya. Kurangnya hubungan antarbangsa akan menyebabkan isolasi ekonomi, politik, dan teknologi."
+            },
+            {
+                question: "Peran Indonesia dalam menjaga perdamaian dunia diwujudkan melalui…",
+                options: [
+                    "Mengirim pasukan perdamaian ke negara konflik",
+                    "Menutup diri dari konflik internasional",
+                    "Mengabaikan peran PBB",
+                    "Mengutamakan kepentingan pribadi negara",
+                    "Mengabaikan kerja sama regional"
+                ],
+                answerIndex: 0,
+                explanation: "Sebagai wujud pelaksanaan UUD 1945 (ikut melaksanakan ketertiban dunia), Indonesia rutin mengirimkan Kontingen Garuda untuk misi perdamaian PBB di berbagai wilayah konflik."
+            },
+            {
+                question: "Mengapa Indonesia aktif dalam organisasi internasional seperti ASEAN?",
+                options: [
+                    "Untuk memperkuat kerja sama regional dan meningkatkan kesejahteraan bersama",
+                    "Untuk mengisolasi diri dari negara lain",
+                    "Untuk mengabaikan kepentingan bangsa lain",
+                    "Untuk menolak kerja sama ekonomi",
+                    "Untuk mengutamakan kepentingan golongan tertentu"
+                ],
+                answerIndex: 0,
+                explanation: "ASEAN dibentuk untuk mempercepat pertumbuhan ekonomi, kemajuan sosial, dan perkembangan kebudayaan di kawasan Asia Tenggara melalui usaha bersama."
+            },
+            {
+                question: "Jika pembangunan nasional tidak berlandaskan nilai keadilan sosial, maka akibatnya adalah…",
+                options: [
+                    "Kesejahteraan merata",
+                    "Muncul kesenjangan sosial dan ketidakadilan",
+                    "Persatuan bangsa semakin kuat",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi"
+                ],
+                answerIndex: 1,
+                explanation: "Pembangunan yang melupakan Sila Ke-5 akan menghasilkan pertumbuhan ekonomi tinggi tetapi hanya dinikmati oleh segelintir pihak, menimbulkan kesenjangan sosial."
+            },
+            {
+                question: "Nilai Pancasila yang harus diwujudkan dalam pembangunan nasional adalah…",
+                options: [
+                    "Keadilan sosial, persatuan, dan kemanusiaan",
+                    "Kepentingan pribadi dan golongan",
+                    "Kekuasaan tanpa aturan",
+                    "Demokrasi liberal tanpa batas",
+                    "Kepentingan ekonomi semata"
+                ],
+                answerIndex: 0,
+                explanation: "Pembangunan nasional bukan hanya soal fisik/ekonomi, tapi juga peningkatan harkat kemanusiaan, memperkokoh persatuan, dan menciptakan keadilan sosial."
+            },
+            {
+                question: "Pada masa Orde Lama, Pancasila sering disalahgunakan untuk kepentingan politik tertentu. Jika hal ini terus terjadi, maka dampak yang mungkin muncul adalah…",
+                options: [
+                    "Pancasila semakin kokoh sebagai ideologi bangsa",
+                    "Pancasila kehilangan makna sebagai pemersatu bangsa",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Persatuan bangsa semakin kuat"
+                ],
+                answerIndex: 1,
+                explanation: "Ideologi yang dijadikan alat kekuasaan (hegemoni politik semata) akan kehilangan legitimasi moralnya di mata rakyat, sehingga fungsinya sebagai pemersatu akan memudar."
+            },
+            {
+                question: "Keterkaitan antar sila dalam Pancasila ditunjukkan dengan…",
+                options: [
+                    "Sila berdiri sendiri tanpa hubungan",
+                    "Sila saling melengkapi dan tidak dapat dipisahkan",
+                    "Sila hanya berlaku di bidang politik",
+                    "Sila hanya berlaku di bidang ekonomi",
+                    "Sila hanya berlaku di bidang hukum"
+                ],
+                answerIndex: 1,
+                explanation: "Kelima sila Pancasila merupakan satu kesatuan utuh (hierarkis piramidal) yang saling menjiwai dan melengkapi, tidak bisa dipisahkan satu sama lain."
+            },
+            {
+                question: "Mengapa Pancasila disebut sebagai ideologi negara?",
+                options: [
+                    "Karena menjadi dasar dalam penyusunan peraturan perundang-undangan",
+                    "Karena hanya berlaku di sekolah",
+                    "Karena hanya pedoman moral pribadi",
+                    "Karena hanya berlaku di bidang ekonomi",
+                    "Karena hanya berlaku di bidang politik"
+                ],
+                answerIndex: 0,
+                explanation: "Sebagai ideologi negara, Pancasila merupakan cita-cita bangsa dan acuan (grand design) dalam membangun sistem kenegaraan, termasuk dalam penyusunan hukum perundangan."
+            },
+            {
+                question: "Jika Pancasila tidak dijadikan ideologi negara, maka akibat yang mungkin terjadi adalah…",
+                options: [
+                    "Negara tetap berjalan dengan baik",
+                    "Tidak ada pedoman yang jelas dalam kehidupan berbangsa dan bernegara",
+                    "Demokrasi semakin kuat",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Persatuan bangsa semakin kokoh"
+                ],
+                answerIndex: 1,
+                explanation: "Kehilangan ideologi berarti hilangnya arah, tujuan, dan identitas negara, yang akan membuat kehidupan berbangsa menjadi tercerai berai tanpa pedoman yang disepakati bersama."
+            },
+            {
+                question: "Pancasila disebut ideologi terbuka karena…",
+                options: [
+                    "Nilai-nilainya dapat dikembangkan sesuai perkembangan zaman tanpa mengubah dasar yang ada",
+                    "Nilai-nilainya hanya berlaku di masa lalu",
+                    "Nilai-nilainya tidak dapat berubah sama sekali",
+                    "Nilai-nilainya hanya berlaku di bidang politik",
+                    "Nilai-nilainya hanya berlaku di bidang ekonomi"
+                ],
+                answerIndex: 0,
+                explanation: "Pancasila bersifat dinamis, reformatif, dan mampu berinteraksi dengan perkembangan zaman tanpa harus kehilangan nilai-nilai dasarnya (Ketuhanan, Kemanusiaan, dll)."
+            },
+            {
+                question: "Jika Pancasila tidak bersifat terbuka, maka dampak yang terjadi adalah…",
+                options: [
+                    "Pancasila tetap relevan dengan perkembangan zaman",
+                    "Pancasila sulit menyesuaikan diri dengan perubahan masyarakat",
+                    "Pancasila semakin kokoh sebagai ideologi bangsa",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi"
+                ],
+                answerIndex: 1,
+                explanation: "Ideologi tertutup bersifat kaku dan doktriner. Tanpa sifat terbuka, Pancasila akan usang dan tidak mampu menjawab tantangan problematika masyarakat di era modern."
+            },
+            {
+                question: "Salah satu tantangan penerapan nilai Pancasila di kalangan generasi muda adalah…",
+                options: [
+                    "Pengaruh globalisasi yang dapat menggeser nilai-nilai budaya bangsa",
+                    "Semakin kuatnya persatuan bangsa",
+                    "Semakin berkembangnya demokrasi",
+                    "Semakin kokohnya ideologi negara",
+                    "Semakin terlindunginya hak asasi manusia"
+                ],
+                answerIndex: 0,
+                explanation: "Derasnya arus informasi dan globalisasi membawa masuk budaya asing (hedonisme, individualisme) yang bisa menggeser jati diri dan nilai luhur Pancasila di kalangan anak muda."
+            },
+            {
+                question: "Upaya yang tepat untuk menghadapi tantangan penerapan nilai Pancasila di kalangan generasi muda adalah…",
+                options: [
+                    "Menumbuhkan sikap toleransi dan cinta tanah air melalui pendidikan karakter",
+                    "Mengabaikan nilai-nilai budaya bangsa",
+                    "Menolak pengaruh teknologi",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menutup diri dari pergaulan internasional"
+                ],
+                answerIndex: 0,
+                explanation: "Solusinya bukan dengan menolak teknologi (karena tidak mungkin), melainkan membentengi generasi muda lewat pendidikan karakter kebangsaan agar bijak menyaring informasi."
+            },
+            {
+                question: "Mengapa konstitusi dianggap penting bagi suatu negara?",
+                options: [
+                    "Karena hanya mengatur kehidupan ekonomi",
+                    "Karena menjadi pedoman dasar penyelenggaraan negara dan melindungi hak warga negara",
+                    "Karena hanya berlaku di sekolah",
+                    "Karena hanya mengatur kehidupan politik",
+                    "Karena hanya berlaku bagi pejabat"
+                ],
+                answerIndex: 1,
+                explanation: "Konstitusi (seperti UUD 1945) adalah kesepakatan dasar yang mengatur struktur kekuasaan negara sekaligus menjamin hak-hak asasi warga negaranya agar tidak ditindas penguasa."
+            },
+            {
+                question: "Jika suatu negara tidak memiliki konstitusi, maka kemungkinan yang terjadi adalah…",
+                options: [
+                    "Kehidupan negara tetap tertib",
+                    "Pemerintah bertindak sewenang-wenang tanpa aturan",
+                    "Hak warga negara semakin terlindungi",
+                    "Demokrasi semakin berkembang",
+                    "Persatuan bangsa semakin kuat"
+                ],
+                answerIndex: 1,
+                explanation: "Tanpa konstitusi (hukum dasar), kekuasaan pemerintah tidak memiliki batasan (checks and balances), yang ujungnya memunculkan rezim tiran/otoriter yang sewenang-wenang."
+            },
+            {
+                question: "Mengapa UUD NRI 1945 disebut sebagai dasar hukum tertinggi?",
+                options: [
+                    "Karena kedudukannya lebih rendah dari undang-undang",
+                    "Karena menjadi sumber dari segala peraturan perundang-undangan di Indonesia",
+                    "Karena hanya berlaku di daerah tertentu",
+                    "Karena hanya mengatur kehidupan politik",
+                    "Karena hanya berlaku bagi pejabat negara"
+                ],
+                answerIndex: 1,
+                explanation: "Sebagai konstitusi, UUD 1945 merupakan hukum dasar tertulis di mana semua peraturan di bawahnya (UU, Perppu, Perda) bersumber dan tidak boleh bertentangan dengannya."
+            },
+            {
+                question: "Jika suatu peraturan perundang-undangan bertentangan dengan UUD NRI 1945, maka akibatnya adalah…",
+                options: [
+                    "Peraturan tetap berlaku",
+                    "Peraturan harus dicabut atau diperbaiki",
+                    "Peraturan semakin kuat",
+                    "Peraturan tidak berpengaruh pada masyarakat",
+                    "Peraturan hanya berlaku di sekolah"
+                ],
+                answerIndex: 1,
+                explanation: "Karena UUD adalah hukum tertinggi, semua aturan yang bertentangan dengannya adalah inkonstitusional dan dapat dibatalkan melalui Mahkamah Konstitusi (MK) atau Mahkamah Agung (MA)."
+            },
+            {
+                question: "Periodisasi pemberlakuan UUD di Indonesia menunjukkan bahwa…",
+                options: [
+                    "UUD 1945 berlaku terus tanpa perubahan",
+                    "Indonesia pernah menggunakan UUD RIS 1949 dan UUDS 1950 sebelum kembali ke UUD 1945",
+                    "UUD hanya berlaku di masa Orde Baru",
+                    "UUD hanya berlaku di masa Reformasi",
+                    "UUD hanya berlaku di masa Orde Lama"
+                ],
+                answerIndex: 1,
+                explanation: "Sejarah konstitusi Indonesia dinamis. Pernah menggunakan UUD 1945 (1945-1949), Konstitusi RIS (1949-1950), UUDS 1950 (1950-1959), dan kembali ke UUD 1945 melalui Dekrit Presiden."
+            },
+            {
+                question: "Mengapa UUD 1945 mengalami beberapa kali perubahan (amandemen)?",
+                options: [
+                    "Untuk menyesuaikan dengan perkembangan zaman dan kebutuhan bangsa",
+                    "Untuk menghapus nilai-nilai demokrasi",
+                    "Untuk memperkuat kekuasaan pemerintah",
+                    "Untuk mengabaikan hak asasi manusia",
+                    "Untuk menghapus peran rakyat dalam pemerintahan"
+                ],
+                answerIndex: 0,
+                explanation: "Amandemen (yang terjadi 4 kali di era reformasi) bertujuan menyempurnakan tatanan negara agar lebih demokratis dan relevan dengan tuntutan zaman, tanpa mengubah Pembukaan UUD."
+            },
+            {
+                question: "Mengapa keberagaman dianggap sebagai bagian integral dari kehidupan manusia?",
+                options: [
+                    "Karena manusia memiliki kesamaan mutlak",
+                    "Karena perbedaan adalah kodrat yang memperkaya kehidupan sosial",
+                    "Karena keberagaman hanya terjadi di Indonesia",
+                    "Karena keberagaman hanya berlaku di bidang ekonomi",
+                    "Karena keberagaman hanya berlaku di bidang politik"
+                ],
+                answerIndex: 1,
+                explanation: "Keberagaman adalah kodrat (sunnatullah) alami yang justru memperkaya dinamika kehidupan sosial manusia."
+            },
+            {
+                question: "Jika keberagaman tidak dihargai, maka dampak yang mungkin terjadi adalah…",
+                options: [
+                    "Kehidupan masyarakat semakin harmonis",
+                    "Muncul konflik dan perpecahan sosial",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Persatuan bangsa semakin kuat"
+                ],
+                answerIndex: 1,
+                explanation: "Tanpa sikap saling menghargai (toleransi), keberagaman akan memicu prasangka dan konflik SARA."
+            },
+            {
+                question: "Keberagaman bangsa Indonesia ditunjukkan oleh…",
+                options: [
+                    "Kesamaan bahasa dan budaya",
+                    "Perbedaan suku, agama, bahasa, dan adat istiadat",
+                    "Kesamaan politik dan ekonomi",
+                    "Kesamaan wilayah geografis",
+                    "Kesamaan sistem pemerintahan"
+                ],
+                answerIndex: 1,
+                explanation: "Ciri utama masyarakat majemuk Indonesia adalah pluralitas dalam suku, agama, ras, dan antargolongan."
+            },
+            {
+                question: "Mengapa keberagaman bangsa Indonesia harus dijaga?",
+                options: [
+                    "Agar perbedaan menjadi sumber konflik",
+                    "Agar keberagaman menjadi kekuatan persatuan bangsa",
+                    "Agar keberagaman dihapuskan",
+                    "Agar keberagaman hanya berlaku di daerah tertentu",
+                    "Agar keberagaman hanya berlaku di masa lalu"
+                ],
+                answerIndex: 1,
+                explanation: "Keberagaman yang dijaga dengan semangat toleransi akan bertransformasi menjadi kekuatan dan kekayaan bangsa."
+            },
+            {
+                question: "Keberagaman Indonesia dapat menjadi kekayaan bangsa jika…",
+                options: [
+                    "Dijadikan sumber konflik",
+                    "Dikelola dengan sikap toleransi dan persatuan",
+                    "Diabaikan dalam kehidupan sehari-hari",
+                    "Dihapuskan demi keseragaman",
+                    "Dipandang sebagai kelemahan bangsa"
+                ],
+                answerIndex: 1,
+                explanation: "Manajemen konflik yang baik melalui toleransi dan persatuan akan membuat keberagaman menjadi modal sosial yang kuat."
+            },
+            {
+                question: "Contoh keberagaman yang menjadi kekayaan bangsa adalah…",
+                options: [
+                    "Perbedaan suku dan budaya yang memperkaya seni dan tradisi",
+                    "Perbedaan yang menimbulkan konflik",
+                    "Perbedaan yang diabaikan",
+                    "Perbedaan yang dihapuskan",
+                    "Perbedaan yang dianggap kelemahan"
+                ],
+                answerIndex: 0,
+                explanation: "Ragam tarian, pakaian adat, dan tradisi lokal merupakan contoh nyata kekayaan budaya Nusantara."
+            },
+            {
+                question: "Contoh penerapan nilai Bhinneka Tunggal Ika di sekolah adalah…",
+                options: [
+                    "Menghargai teman yang berbeda agama dan suku",
+                    "Mengabaikan perbedaan teman",
+                    "Menolak musyawarah",
+                    "Mengutamakan kepentingan pribadi",
+                    "Mengabaikan hak orang lain"
+                ],
+                answerIndex: 0,
+                explanation: "Bhinneka Tunggal Ika (berbeda-beda tapi tetap satu) dipraktikkan dengan berteman tanpa memandang latar belakang SARA."
+            },
+            {
+                question: "Mengapa nilai Bhinneka Tunggal Ika penting diterapkan dalam kehidupan sehari-hari?",
+                options: [
+                    "Agar perbedaan menjadi sumber konflik",
+                    "Agar perbedaan menjadi kekuatan persatuan",
+                    "Agar perbedaan dihapuskan",
+                    "Agar perbedaan hanya berlaku di masa lalu",
+                    "Agar perbedaan tidak dihargai"
+                ],
+                answerIndex: 1,
+                explanation: "Penerapan nilai ini berfungsi sebagai perekat sosial agar perbedaan tidak berujung pada disintegrasi."
+            },
+            {
+                question: "Konflik sosial dalam masyarakat beragam biasanya terjadi karena…",
+                options: [
+                    "Sikap intoleransi dan tidak menghargai perbedaan",
+                    "Sikap toleransi yang tinggi",
+                    "Persatuan bangsa yang kokoh",
+                    "Demokrasi yang berkembang",
+                    "Hak asasi manusia yang terlindungi"
+                ],
+                answerIndex: 0,
+                explanation: "Intoleransi dan etnosentrisme (menganggap sukunya paling baik) adalah akar penyebab konflik sosial."
+            },
+            {
+                question: "Jika konflik sosial tidak diatasi, maka dampak yang terjadi adalah…",
+                options: [
+                    "Persatuan bangsa semakin kuat",
+                    "Muncul perpecahan dan ketidakadilan sosial",
+                    "Kehidupan masyarakat semakin harmonis",
+                    "Demokrasi semakin berkembang",
+                    "Hak warga negara semakin terlindungi"
+                ],
+                answerIndex: 1,
+                explanation: "Konflik yang dibiarkan akan eskalasi menjadi kekerasan, memakan korban, dan merusak struktur keadilan sosial."
+            },
+            {
+                question: "Solusi berkeadilan untuk mencegah konflik sosial adalah…",
+                options: [
+                    "Menumbuhkan sikap toleransi dan musyawarah",
+                    "Mengutamakan kepentingan pribadi",
+                    "Mengabaikan hak orang lain",
+                    "Menolak keberagaman",
+                    "Mengutamakan kepentingan golongan tertentu"
+                ],
+                answerIndex: 0,
+                explanation: "Musyawarah mufakat dan toleransi memastikan semua pihak didengar dan haknya dihormati."
+            },
+            {
+                question: "Mengapa musyawarah dianggap solusi berkeadilan dalam mengatasi konflik sosial?",
+                options: [
+                    "Karena musyawarah mengutamakan kepentingan bersama dan menghargai perbedaan pendapat",
+                    "Karena musyawarah hanya berlaku di sekolah",
+                    "Karena musyawarah hanya berlaku di bidang politik",
+                    "Karena musyawarah hanya berlaku di bidang ekonomi",
+                    "Karena musyawarah hanya berlaku di masa lalu"
+                ],
+                answerIndex: 0,
+                explanation: "Musyawarah menempatkan semua orang pada posisi setara untuk mencari jalan keluar (win-win solution)."
+            },
+            {
+                question: "Tradisi khas masyarakat adat Nusantara yang mencerminkan nilai Bhinneka Tunggal Ika adalah…",
+                options: [
+                    "Gotong royong dalam kegiatan adat",
+                    "Mengabaikan perbedaan budaya",
+                    "Menolak tradisi daerah lain",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menghapus tradisi lokal"
+                ],
+                answerIndex: 0,
+                explanation: "Gotong royong menyatukan warga dari berbagai latar belakang untuk bekerja bersama menyelesaikan kepentingan umum."
+            },
+            {
+                question: "Mengapa tradisi masyarakat adat Nusantara penting dijaga?",
+                options: [
+                    "Karena tradisi memperkuat persatuan dalam keberagaman",
+                    "Karena tradisi hanya berlaku di masa lalu",
+                    "Karena tradisi tidak berhubungan dengan persatuan",
+                    "Karena tradisi hanya berlaku di daerah tertentu",
+                    "Karena tradisi hanya berlaku di bidang ekonomi"
+                ],
+                answerIndex: 0,
+                explanation: "Kearifan lokal (local wisdom) menyimpan nilai-nilai luhur yang secara historis telah berhasil menjaga harmoni masyarakat adat."
+            },
+            {
+                question: "Demokrasi pertama kali berkembang di Yunani Kuno. Jika sistem demokrasi tidak diterapkan, maka kemungkinan yang terjadi adalah…",
+                options: [
+                    "Rakyat memiliki hak penuh dalam pemerintahan",
+                    "Kekuasaan hanya dipegang oleh segelintir orang",
+                    "Pemerintahan berjalan transparan",
+                    "Hak asasi manusia terlindungi",
+                    "Musyawarah selalu dijalankan"
+                ],
+                answerIndex: 1,
+                explanation: "Tanpa demokrasi, negara berpotensi jatuh pada sistem monarki absolut, oligarki (dikuasai segelintir kaum elit), atau kediktatoran."
+            },
+            {
+                question: "Pengertian demokrasi yang sesuai adalah…",
+                options: [
+                    "Pemerintahan oleh segelintir orang",
+                    "Pemerintahan berdasarkan kekuasaan mutlak",
+                    "Pemerintahan dari rakyat, oleh rakyat, dan untuk rakyat",
+                    "Pemerintahan tanpa aturan",
+                    "Pemerintahan yang menolak partisipasi rakyat"
+                ],
+                answerIndex: 2,
+                explanation: "Ini adalah definisi klasik demokrasi yang dicetuskan oleh Abraham Lincoln."
+            },
+            {
+                question: "Ciri utama demokrasi adalah…",
+                options: [
+                    "Kekuasaan mutlak di tangan penguasa",
+                    "Adanya partisipasi rakyat dalam pengambilan keputusan",
+                    "Pemerintah bebas bertindak tanpa aturan",
+                    "Hak rakyat diabaikan",
+                    "Tidak ada musyawarah"
+                ],
+                answerIndex: 1,
+                explanation: "Partisipasi rakyat, baik secara langsung maupun melalui wakilnya (DPR), adalah jantung dari sistem demokrasi."
+            },
+            {
+                question: "Jika ciri utama demokrasi tidak dijalankan, maka dampak yang terjadi adalah…",
+                options: [
+                    "Rakyat semakin aktif berpartisipasi",
+                    "Hak rakyat terabaikan dan muncul pemerintahan otoriter",
+                    "Demokrasi semakin berkembang",
+                    "Persatuan bangsa semakin kuat",
+                    "Hak asasi manusia semakin terlindungi"
+                ],
+                answerIndex: 1,
+                explanation: "Pemerintahan yang menutup ruang partisipasi publik akan cenderung memusatkan kekuasaan dan bertindak otoriter."
+            },
+            {
+                question: "Demokrasi Pancasila berbeda dengan demokrasi liberal karena…",
+                options: [
+                    "Demokrasi Pancasila mengutamakan musyawarah mufakat sesuai nilai Pancasila",
+                    "Demokrasi Pancasila menolak partisipasi rakyat",
+                    "Demokrasi Pancasila hanya berlaku di bidang ekonomi",
+                    "Demokrasi Pancasila mengabaikan hak rakyat",
+                    "Demokrasi Pancasila menolak keberagaman"
+                ],
+                answerIndex: 0,
+                explanation: "Demokrasi liberal berfokus pada kebebasan individu mutlak dan voting (mayoritas), sedangkan Demokrasi Pancasila berporos pada musyawarah mufakat."
+            },
+            {
+                question: "Jika demokrasi Pancasila tidak dijalankan, maka akibatnya adalah…",
+                options: [
+                    "Persatuan bangsa semakin kuat",
+                    "Musyawarah mufakat diabaikan dan muncul konflik kepentingan",
+                    "Demokrasi semakin berkembang",
+                    "Hak rakyat semakin terlindungi",
+                    "Kehidupan masyarakat semakin adil"
+                ],
+                answerIndex: 1,
+                explanation: "Tanpa musyawarah (hanya mengandalkan voting/suara terbanyak), kelompok minoritas sering kali terabaikan, memicu perpecahan."
+            },
+            {
+                question: "Tantangan penerapan demokrasi dalam NKRI yang plural adalah…",
+                options: [
+                    "Perbedaan suku, agama, dan budaya yang berpotensi menimbulkan konflik",
+                    "Persatuan bangsa yang kokoh",
+                    "Demokrasi yang berkembang pesat",
+                    "Hak asasi manusia yang terlindungi",
+                    "Musyawarah yang selalu dijalankan"
+                ],
+                answerIndex: 0,
+                explanation: "Dalam masyarakat plural, perbedaan aspirasi politik yang berbalut identitas suku/agama sangat rentan dipolitisasi."
+            },
+            {
+                question: "Strategi untuk mengatasi tantangan demokrasi dalam NKRI yang plural adalah…",
+                options: [
+                    "Menumbuhkan sikap toleransi dan menjunjung tinggi persatuan",
+                    "Mengabaikan perbedaan",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menolak musyawarah",
+                    "Menghapus keberagaman"
+                ],
+                answerIndex: 0,
+                explanation: "Kedewasaan berpolitik dan toleransi akan membuat kompetisi demokrasi berjalan damai tanpa merusak persatuan."
+            },
+            {
+                question: "Contoh ATHG (Ancaman, Tantangan, Hambatan, Gangguan) yang dihadapi Indonesia adalah…",
+                options: [
+                    "Disintegrasi bangsa akibat konflik sosial",
+                    "Persatuan bangsa yang semakin kuat",
+                    "Demokrasi yang berkembang pesat",
+                    "Hak asasi manusia yang terlindungi",
+                    "Musyawarah yang selalu dijalankan"
+                ],
+                answerIndex: 0,
+                explanation: "Konflik sosial berbau SARA dan separatisme merupakan bentuk Ancaman internal yang nyata bagi keutuhan NKRI."
+            },
+            {
+                question: "Solusi untuk menghadapi ATHG adalah…",
+                options: [
+                    "Menumbuhkan rasa nasionalisme dan memperkuat persatuan bangsa",
+                    "Mengabaikan konflik sosial",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menolak keberagaman",
+                    "Menghapus nilai demokrasi"
+                ],
+                answerIndex: 0,
+                explanation: "Wawasan Nusantara dan Nasionalisme adalah vaksin terbaik untuk menangkal berbagai bentuk ancaman dari dalam maupun luar negeri."
+            },
+            {
+                question: "Mengapa ATHG menjadi tantangan bagi demokrasi?",
+                options: [
+                    "Karena ATHG dapat melemahkan partisipasi rakyat dan mengancam persatuan bangsa",
+                    "Karena ATHG memperkuat demokrasi",
+                    "Karena ATHG hanya berlaku di bidang ekonomi",
+                    "Karena ATHG hanya berlaku di sekolah",
+                    "Karena ATHG tidak berhubungan dengan demokrasi"
+                ],
+                answerIndex: 0,
+                explanation: "Ancaman seperti hoaks, intimidasi, dan konflik sosial akan mencederai proses demokrasi yang sehat."
+            },
+            {
+                question: "Jika ATHG tidak diatasi, maka dampak yang terjadi adalah…",
+                options: [
+                    "Demokrasi semakin kuat",
+                    "Demokrasi melemah dan muncul pemerintahan otoriter",
+                    "Hak rakyat semakin terlindungi",
+                    "Persatuan bangsa semakin kokoh",
+                    "Kehidupan masyarakat semakin adil"
+                ],
+                answerIndex: 1,
+                explanation: "Dalam situasi krisis/kacau karena ATHG, penguasa seringkali menggunakan dalih keamanan untuk bertindak represif dan mematikan demokrasi."
+            },
+            {
+                question: "Mengapa Pancasila disebut sebagai nilai kodrati?",
+                options: [
+                    "Karena Pancasila hanya berlaku di masa lalu",
+                    "Karena nilai-nilainya sesuai dengan kodrat manusia sebagai makhluk Tuhan, individu, dan sosial",
+                    "Karena Pancasila hanya berlaku di bidang politik",
+                    "Karena Pancasila hanya berlaku di bidang ekonomi",
+                    "Karena Pancasila hanya berlaku di sekolah"
+                ],
+                answerIndex: 1,
+                explanation: "Nilai Pancasila merefleksikan fitrah (kodrat) penciptaan manusia yang universal, yaitu butuh agama, beradab, sosial, dan berkeadilan."
+            },
+            {
+                question: "Jika nilai kodrati Pancasila diabaikan dalam kehidupan berbangsa, maka akibat yang terjadi adalah…",
+                options: [
+                    "Kehidupan masyarakat semakin harmonis",
+                    "Muncul ketidakadilan dan konflik sosial",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Persatuan bangsa semakin kuat"
+                ],
+                answerIndex: 1,
+                explanation: "Mengabaikan nilai kodrati berarti melawan fitrah kemanusiaan, yang otomatis akan merusak tatanan keadilan sosial."
+            },
+            {
+                question: "Pancasila disebut identitas bangsa karena…",
+                options: [
+                    "Menjadi ciri khas bangsa Indonesia yang membedakannya dari bangsa lain",
+                    "Hanya berlaku di bidang ekonomi",
+                    "Hanya berlaku di bidang politik",
+                    "Hanya berlaku di masa lalu",
+                    "Hanya berlaku di sekolah"
+                ],
+                answerIndex: 0,
+                explanation: "Sikap ramah, religius, musyawarah, dan gotong royong dalam Pancasila adalah jati diri yang melekat kuat pada bangsa Indonesia."
+            },
+            {
+                question: "Jika Pancasila tidak dijadikan identitas bangsa, maka dampak yang terjadi adalah…",
+                options: [
+                    "Bangsa Indonesia kehilangan jati diri dan mudah terpengaruh budaya asing negatif",
+                    "Persatuan bangsa semakin kuat",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Kehidupan masyarakat semakin adil"
+                ],
+                answerIndex: 0,
+                explanation: "Tanpa identitas, sebuah bangsa akan mudah tersapu arus budaya global dan ideologi transnasional."
+            },
+            {
+                question: "Contoh implementasi nilai Pancasila dalam kehidupan sehari-hari adalah…",
+                options: [
+                    "Menghargai perbedaan agama dan suku dalam masyarakat",
+                    "Mengabaikan hak orang lain",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menolak musyawarah",
+                    "Menghapus tradisi lokal"
+                ],
+                answerIndex: 0,
+                explanation: "Penghargaan terhadap keberagaman adalah pengamalan konkrit Sila Pertama, Kedua, dan Ketiga."
+            },
+            {
+                question: "Mengapa implementasi nilai Pancasila penting dalam kehidupan berbangsa dan bernegara?",
+                options: [
+                    "Agar tercipta kehidupan yang adil, harmonis, dan berkeadilan sosial",
+                    "Agar perbedaan menjadi sumber konflik",
+                    "Agar keberagaman dihapuskan",
+                    "Agar kepentingan pribadi lebih diutamakan",
+                    "Agar hukum tidak berlaku"
+                ],
+                answerIndex: 0,
+                explanation: "Pancasila adalah alat pemersatu. Mengamalkannya berarti merawat keharmonisan kehidupan negara."
+            },
+            {
+                question: "Kekuatan masyarakat Indonesia dalam menghadapi kehidupan global adalah…",
+                options: [
+                    "Jumlah penduduk yang besar tanpa keterampilan",
+                    "Kekayaan budaya dan semangat gotong royong yang memperkuat persatuan",
+                    "Ketergantungan penuh pada negara lain",
+                    "Rendahnya kualitas sumber daya manusia",
+                    "Kurangnya sikap toleransi"
+                ],
+                answerIndex: 1,
+                explanation: "Gotong royong dan ketahanan budaya (social resilience) adalah modal utama kita bertahan di tengah persaingan global."
+            },
+            {
+                question: "Salah satu kelemahan masyarakat Indonesia dalam kehidupan global adalah…",
+                options: [
+                    "Rendahnya penguasaan teknologi modern dibanding negara maju",
+                    "Tingginya semangat gotong royong",
+                    "Kekayaan alam yang melimpah",
+                    "Keberagaman budaya yang memperkaya bangsa",
+                    "Tingginya rasa nasionalisme"
+                ],
+                answerIndex: 0,
+                explanation: "Secara statistik, literasi digital dan penguasaan teknologi tingkat lanjut masih menjadi PR besar bagi SDM Indonesia."
+            },
+            {
+                question: "Peluang masyarakat Indonesia dalam kehidupan global adalah…",
+                options: [
+                    "Memanfaatkan teknologi digital untuk meningkatkan daya saing bangsa",
+                    "Mengabaikan perkembangan ilmu pengetahuan",
+                    "Menolak kerja sama internasional",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menghapus keberagaman budaya"
+                ],
+                answerIndex: 0,
+                explanation: "Bonus demografi yang melek internet membuka peluang besar bagi Indonesia untuk unggul di sektor ekonomi kreatif digital."
+            },
+            {
+                question: "Tantangan masyarakat Indonesia dalam kehidupan global adalah…",
+                options: [
+                    "Munculnya arus budaya asing yang dapat menggeser nilai-nilai lokal",
+                    "Semakin kuatnya persatuan bangsa",
+                    "Semakin berkembangnya demokrasi",
+                    "Semakin terlindunginya hak asasi manusia",
+                    "Semakin kokohnya ideologi negara"
+                ],
+                answerIndex: 0,
+                explanation: "Gempuran budaya pop, individualisme, dan konsumerisme asing adalah tantangan berat bagi ketahanan budaya lokal."
+            },
+            {
+                question: "Mengapa Pancasila penting sebagai pandangan hidup bangsa dalam menghadapi globalisasi?",
+                options: [
+                    "Karena Pancasila menjadi pedoman moral dan dasar dalam menyaring pengaruh global",
+                    "Karena Pancasila hanya berlaku di masa lalu",
+                    "Karena Pancasila hanya berlaku di bidang ekonomi",
+                    "Karena Pancasila hanya berlaku di sekolah",
+                    "Karena Pancasila hanya berlaku di bidang politik"
+                ],
+                answerIndex: 0,
+                explanation: "Pancasila berfungsi sebagai 'filter' (penyaring) untuk memilah mana budaya asing yang baik dan mana yang merusak."
+            },
+            {
+                question: "Jika nilai-nilai Pancasila tidak dijadikan pedoman dalam menghadapi globalisasi, maka akibatnya adalah…",
+                options: [
+                    "Bangsa Indonesia mudah terpengaruh budaya asing negatif dan kehilangan jati diri",
+                    "Persatuan bangsa semakin kuat",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Kehidupan masyarakat semakin adil"
+                ],
+                answerIndex: 0,
+                explanation: "Tanpa filter Pancasila, generasi muda akan mengalami krisis identitas kebangsaan."
+            },
+            {
+                question: "Hak warga negara untuk mendapatkan pendidikan diatur dalam UUD NRI Tahun 1945. Jika hak ini tidak dijalankan, maka akibatnya adalah…",
+                options: [
+                    "Kualitas sumber daya manusia menurun",
+                    "Demokrasi semakin berkembang",
+                    "Persatuan bangsa semakin kuat",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Kehidupan masyarakat semakin adil"
+                ],
+                answerIndex: 0,
+                explanation: "Pendidikan adalah hak dasar (Pasal 31 UUD 1945). Tanpanya, suatu negara tidak akan mampu mencetak SDM yang berkualitas."
+            },
+            {
+                question: "Mengapa hak dan kewajiban warga negara harus seimbang?",
+                options: [
+                    "Agar tercipta kehidupan yang tertib, adil, dan berkeadilan sosial",
+                    "Agar warga negara bebas melakukan apa saja",
+                    "Agar kewajiban lebih diutamakan daripada hak",
+                    "Agar hak selalu lebih penting daripada kewajiban",
+                    "Agar pemerintah lebih berkuasa"
+                ],
+                answerIndex: 0,
+                explanation: "Menuntut hak tanpa melaksanakan kewajiban adalah keegoisan, sedangkan melaksanakan kewajiban tanpa mendapat hak adalah penindasan."
+            },
+            {
+                question: "Contoh kasus pelanggaran hak adalah…",
+                options: [
+                    "Menghalangi seseorang untuk beribadah sesuai agamanya",
+                    "Mengikuti kegiatan gotong royong di desa",
+                    "Menghargai perbedaan pendapat",
+                    "Menjalankan kewajiban membayar pajak",
+                    "Mengikuti musyawarah desa"
+                ],
+                answerIndex: 0,
+                explanation: "Kebebasan beragama adalah hak asasi yang dilindungi konstitusi (Pasal 29 UUD 1945). Menghalanginya merupakan pelanggaran hukum."
+            },
+            {
+                question: "Upaya warga negara untuk mencegah pelanggaran hak adalah…",
+                options: [
+                    "Menumbuhkan sikap toleransi dan menghargai perbedaan",
+                    "Mengabaikan hak orang lain",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menolak musyawarah",
+                    "Menghapus keberagaman"
+                ],
+                answerIndex: 0,
+                explanation: "Toleransi memastikan kita memberikan ruang bagi orang lain untuk menikmati hak-haknya secara bebas."
+            },
+            {
+                question: "Contoh pengingkaran kewajiban dalam kehidupan sehari-hari adalah…",
+                options: [
+                    "Tidak membayar pajak padahal mampu",
+                    "Mengikuti kegiatan gotong royong",
+                    "Menghargai perbedaan agama",
+                    "Menjalankan kewajiban belajar di sekolah",
+                    "Mengikuti aturan lalu lintas"
+                ],
+                answerIndex: 0,
+                explanation: "Pajak adalah urat nadi pembangunan negara. Mengemplang pajak adalah bentuk nyata pengingkaran kewajiban warga negara."
+            },
+            {
+                question: "Jika kewajiban tidak dijalankan, maka dampak yang terjadi adalah…",
+                options: [
+                    "Kehidupan masyarakat menjadi tidak tertib dan muncul ketidakadilan",
+                    "Kehidupan masyarakat semakin harmonis",
+                    "Demokrasi semakin berkembang",
+                    "Hak asasi manusia semakin terlindungi",
+                    "Persatuan bangsa semakin kuat"
+                ],
+                answerIndex: 0,
+                explanation: "Setiap kewajiban yang tidak ditunaikan pasti akan merampas hak orang lain atau mengganggu ketertiban umum."
+            },
+            {
+                question: "Tujuan kampanye anti pelanggaran hak dan pengingkaran kewajiban adalah…",
+                options: [
+                    "Menumbuhkan kesadaran warga negara untuk menghormati hak dan melaksanakan kewajiban",
+                    "Mengabaikan hak orang lain",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menolak keberagaman",
+                    "Menghapus musyawarah"
+                ],
+                answerIndex: 0,
+                explanation: "Kampanye edukasi publik sangat efektif untuk membangun kultur kepatuhan dan kesadaran hukum."
+            },
+            {
+                question: "Strategi yang tepat dalam mempromosikan kampanye anti pelanggaran hak dan kewajiban adalah…",
+                options: [
+                    "Melibatkan media sosial untuk menyebarkan pesan kesadaran warga negara",
+                    "Mengabaikan peran masyarakat",
+                    "Mengutamakan kepentingan golongan tertentu",
+                    "Menolak partisipasi generasi muda",
+                    "Menghapus tradisi lokal"
+                ],
+                answerIndex: 0,
+                explanation: "Di era digital, media sosial adalah sarana paling masif dan efisien untuk menyebarkan pesan-pesan positif."
+            },
+            {
+                question: "Seorang siswa sering tidak melaksanakan kewajiban belajar tetapi tetap menuntut hak untuk lulus. Solusi yang tepat untuk mengatasi permasalahan tersebut adalah…",
+                options: [
+                    "Memberikan kelulusan tanpa syarat",
+                    "Menegakkan aturan sekolah dan membimbing siswa agar melaksanakan kewajiban belajar",
+                    "Mengabaikan kewajiban siswa",
+                    "Menghapus hak siswa untuk belajar",
+                    "Membiarkan siswa tanpa bimbingan"
+                ],
+                answerIndex: 1,
+                explanation: "Edukasi harus memadukan ketegasan aturan dengan bimbingan moral agar siswa menyadari kewajibannya."
+            },
+            {
+                question: "Jika masyarakat sering melanggar hak orang lain, maka gagasan solutif yang dapat dirancang adalah…",
+                options: [
+                    "Menumbuhkan kesadaran hukum dan sikap toleransi melalui pendidikan karakter",
+                    "Mengabaikan pelanggaran hak",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menolak keberagaman",
+                    "Menghapus kewajiban warga negara"
+                ],
+                answerIndex: 0,
+                explanation: "Penyelesaian jangka panjang untuk pelanggaran hak adalah melalui internalisasi nilai (pendidikan karakter) sejak dini."
+            },
+            {
+                question: "Langkah perencanaan yang tepat dalam model P4 (Pencegahan) untuk mengatasi pelanggaran hak adalah…",
+                options: [
+                    "Menyusun program sosialisasi tentang pentingnya menghormati hak dan kewajiban",
+                    "Mengabaikan perencanaan",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menolak partisipasi masyarakat",
+                    "Menghapus aturan hukum"
+                ],
+                answerIndex: 0,
+                explanation: "Mencegah lebih baik daripada mengobati. Sosialisasi hukum adalah langkah mitigasi/pencegahan preventif yang efektif."
+            },
+            {
+                question: "Mengapa pengawasan penting dalam model P4 untuk mengatasi pelanggaran hak?",
+                options: [
+                    "Karena pengawasan memastikan pelaksanaan program berjalan sesuai tujuan dan mencegah pelanggaran berulang",
+                    "Karena pengawasan hanya berlaku di sekolah",
+                    "Karena pengawasan hanya berlaku di bidang ekonomi",
+                    "Karena pengawasan tidak berhubungan dengan hak warga negara",
+                    "Karena pengawasan hanya berlaku di masa lalu"
+                ],
+                answerIndex: 0,
+                explanation: "Sistem pengawasan (monitoring) menjamin program penegakan hukum tidak melenceng dari tujuan utamanya."
+            },
+            {
+                question: "Mengapa kerja sama dalam gotong royong penting bagi masyarakat Indonesia?",
+                options: [
+                    "Agar setiap orang bekerja sendiri-sendiri",
+                    "Agar tercipta kebersamaan dan mempercepat penyelesaian pekerjaan",
+                    "Agar kepentingan pribadi lebih diutamakan",
+                    "Agar konflik semakin banyak",
+                    "Agar tradisi lokal dihapuskan"
+                ],
+                answerIndex: 1,
+                explanation: "Gotong royong (seperti pepatah 'Berat sama dipikul, ringan sama dijinjing') membuat beban berat menjadi lebih mudah diselesaikan."
+            },
+            {
+                question: "Contoh kerja sama dalam gotong royong di lingkungan sekolah adalah…",
+                options: [
+                    "Membersihkan kelas bersama-sama",
+                    "Mengabaikan kebersihan kelas",
+                    "Menolak perintah guru",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menghapus kegiatan ekstrakurikuler"
+                ],
+                answerIndex: 0,
+                explanation: "Piket kebersihan kelas yang dilakukan bersama-sama adalah implementasi gotong royong paling mendasar di sekolah."
+            },
+            {
+                question: "Nilai utama yang terkandung dalam gotong royong adalah…",
+                options: [
+                    "Egoisme dan individualisme",
+                    "Solidaritas, kebersamaan, dan kepedulian sosial",
+                    "Mengutamakan kepentingan pribadi",
+                    "Mengabaikan hak orang lain",
+                    "Menolak keberagaman"
+                ],
+                answerIndex: 1,
+                explanation: "Gotong royong mengajarkan kita untuk peka, saling tolong-menolong, dan mengesampingkan ego sektoral."
+            },
+            {
+                question: "Jika nilai gotong royong diterapkan dalam kehidupan masyarakat, maka dampak yang terjadi adalah…",
+                options: [
+                    "Kehidupan masyarakat semakin harmonis dan persatuan bangsa semakin kuat",
+                    "Konflik sosial semakin banyak",
+                    "Hak warga negara semakin diabaikan",
+                    "Demokrasi semakin melemah",
+                    "Tradisi lokal semakin hilang"
+                ],
+                answerIndex: 0,
+                explanation: "Ikatan emosional antarwarga yang sering bekerja bakti bersama akan mencegah timbulnya konflik."
+            },
+            {
+                question: "Ancaman terhadap gotong royong dalam masyarakat adalah…",
+                options: [
+                    "Sikap individualisme dan kurangnya kepedulian sosial",
+                    "Semangat kebersamaan yang tinggi",
+                    "Tradisi gotong royong yang masih dijalankan",
+                    "Solidaritas antarwarga yang kuat",
+                    "Musyawarah yang selalu dijalankan"
+                ],
+                answerIndex: 0,
+                explanation: "Arus modernisasi seringkali memicu gaya hidup individualis (hanya mementingkan diri sendiri) yang melunturkan nilai gotong royong."
+            },
+            {
+                question: "Jika ancaman terhadap gotong royong tidak diatasi, maka akibatnya adalah…",
+                options: [
+                    "Persatuan bangsa semakin kuat",
+                    "Kehidupan masyarakat menjadi renggang dan mudah terjadi konflik",
+                    "Kehidupan masyarakat semakin harmonis",
+                    "Demokrasi semakin berkembang",
+                    "Hak warga negara semakin terlindungi"
+                ],
+                answerIndex: 1,
+                explanation: "Hilangnya kepedulian sosial akan membuat masyarakat hidup masing-masing, rentan depresi massal, dan kehilangan rasa kekeluargaan."
+            },
+            {
+                question: "Upaya melestarikan gotong royong di era modern adalah…",
+                options: [
+                    "Mengintegrasikan nilai gotong royong dalam kegiatan sosial dan digital (misalnya kerja bakti online)",
+                    "Menghapus tradisi gotong royong",
+                    "Mengutamakan kepentingan pribadi",
+                    "Menolak partisipasi masyarakat",
+                    "Mengabaikan peran generasi muda"
+                ],
+                answerIndex: 0,
+                explanation: "Platform penggalangan dana sosial (crowdfunding) adalah bentuk modern dari tradisi gotong royong."
+            },
+            {
+                question: "Mengapa melestarikan gotong royong penting bagi masyarakat Indonesia?",
+                options: [
+                    "Karena gotong royong memperkuat persatuan bangsa dan menjaga identitas budaya Indonesia",
+                    "Karena gotong royong hanya berlaku di masa lalu",
+                    "Karena gotong royong hanya berlaku di bidang ekonomi",
+                    "Karena gotong royong hanya berlaku di sekolah",
+                    "Karena gotong royong tidak berhubungan dengan persatuan bangsa"
+                ],
+                answerIndex: 0,
+                explanation: "Gotong royong adalah saripati dari nilai Pancasila yang merekatkan keindonesiaan kita."
+            },
+            {
+                question: "Hakikat lembaga negara adalah…",
+                options: [
+                    "Organisasi yang hanya mengurus kepentingan pribadi",
+                    "Organisasi yang menjalankan fungsi pemerintahan sesuai konstitusi",
+                    "Organisasi yang mengabaikan aturan hukum",
+                    "Organisasi yang hanya berlaku di masa lalu",
+                    "Organisasi yang tidak berhubungan dengan rakyat"
+                ],
+                answerIndex: 1,
+                explanation: "Lembaga negara adalah pilar institusional yang diberi amanat oleh konstitusi untuk mengurus jalannya negara."
+            },
+            {
+                question: "Mengapa lembaga negara penting dalam kehidupan berbangsa dan bernegara?",
+                options: [
+                    "Karena lembaga negara menjamin keteraturan, keadilan, dan pelaksanaan kedaulatan rakyat",
+                    "Karena lembaga negara hanya mengurus kepentingan golongan tertentu",
+                    "Karena lembaga negara hanya berlaku di bidang ekonomi",
+                    "Karena lembaga negara tidak berhubungan dengan rakyat",
+                    "Karena lembaga negara hanya berlaku di sekolah"
+                ],
+                answerIndex: 0,
+                explanation: "Negara tanpa lembaga penyelenggara (eksekutif, legislatif, yudikatif) hanya akan menjadi negara anarki tanpa aturan yang jelas."
+            },
+            {
+                question: "Kedudukan lembaga negara diatur dalam…",
+                options: [
+                    "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+                    "Peraturan sekolah",
+                    "Peraturan daerah saja",
+                    "Tradisi lokal",
+                    "Kesepakatan tidak tertulis"
+                ],
+                answerIndex: 0,
+                explanation: "Pembagian kekuasaan (Tugas, Pokok, Fungsi lembaga negara) merupakan materi muatan utama dalam hukum dasar konstitusi (UUD 1945)."
+            },
+            {
+                question: "Fungsi utama lembaga negara adalah…",
+                options: [
+                    "Menjalankan tugas sesuai bidangnya untuk mewujudkan tujuan negara",
+                    "Mengutamakan kepentingan pribadi",
+                    "Mengabaikan aturan hukum",
+                    "Menolak keberagaman",
+                    "Menghapus demokrasi"
+                ],
+                answerIndex: 0,
+                explanation: "Tiap lembaga (Presiden, DPR, MK, dll) bekerja secara fungsional sesuai koridor hukum demi mencapai kesejahteraan rakyat."
+            },
+            {
+                question: "Peran Mahkamah Konstitusi dalam bidang hukum adalah…",
+                options: [
+                    "Menguji undang-undang terhadap UUD NRI Tahun 1945",
+                    "Membuat undang-undang",
+                    "Menjalankan pemerintahan sehari-hari",
+                    "Mengatur kebijakan ekonomi",
+                    "Menetapkan anggaran negara"
+                ],
+                answerIndex: 0,
+                explanation: "MK memiliki wewenang judicial review, yakni menguji apakah sebuah Undang-Undang bertentangan dengan UUD 1945 atau tidak."
+            },
+            {
+                question: "Peran DPR dalam bidang politik adalah…",
+                options: [
+                    "Menyusun undang-undang bersama pemerintah",
+                    "Menjalankan fungsi yudikatif",
+                    "Menetapkan putusan pengadilan",
+                    "Mengatur kebijakan moneter",
+                    "Menjalankan fungsi eksekutif"
+                ],
+                answerIndex: 0,
+                explanation: "Fungsi Legislasi, Anggaran, dan Pengawasan yang dijalankan DPR adalah inti dari roda politik pemerintahan yang demokratis."
+            },
+            {
+                question: "Hakikat demokrasi adalah…",
+                options: [
+                    "Pemerintahan oleh segelintir orang",
+                    "Pemerintahan dari rakyat, oleh rakyat, dan untuk rakyat",
+                    "Pemerintahan tanpa aturan",
+                    "Pemerintahan yang menolak partisipasi rakyat",
+                    "Pemerintahan yang hanya berlaku di masa lalu"
+                ],
+                answerIndex: 1,
+                explanation: "Esensi dasar demokrasi adalah menempatkan rakyat sebagai pemegang kekuasaan tertinggi (kedaulatan)."
+            },
+            {
+                question: "Mengapa demokrasi dianggap penting dalam kehidupan berbangsa?",
+                options: [
+                    "Karena demokrasi menjamin partisipasi rakyat dan perlindungan hak asasi manusia",
+                    "Karena demokrasi hanya berlaku di bidang ekonomi",
+                    "Karena demokrasi hanya berlaku di sekolah",
+                    "Karena demokrasi mengabaikan hak rakyat",
+                    "Karena demokrasi menolak keberagaman"
+                ],
+                answerIndex: 0,
+                explanation: "Dalam demokrasi, kebijakan dibuat atas kontrol rakyat, sehingga hak asasi warganya secara alamiah akan lebih terlindungi."
+            },
+            {
+                question: "Dinamika penerapan demokrasi di Indonesia ditunjukkan oleh…",
+                options: [
+                    "Perubahan sistem demokrasi dari masa Orde Lama, Orde Baru, hingga Reformasi",
+                    "Demokrasi yang selalu sama sejak kemerdekaan",
+                    "Demokrasi yang hanya berlaku di bidang ekonomi",
+                    "Demokrasi yang menolak partisipasi rakyat",
+                    "Demokrasi yang tidak berhubungan dengan konstitusi"
+                ],
+                answerIndex: 0,
+                explanation: "Indonesia pernah mempraktikkan Demokrasi Parlementer, Demokrasi Terpimpin, Demokrasi Pancasila Orba, hingga era pasca reformasi."
+            },
+            {
+                question: "Mengapa penerapan demokrasi di Indonesia mengalami dinamika?",
+                options: [
+                    "Karena adanya perubahan politik, sosial, dan kebutuhan bangsa di setiap periode",
+                    "Karena demokrasi hanya berlaku di masa lalu",
+                    "Karena demokrasi tidak berhubungan dengan rakyat",
+                    "Karena demokrasi hanya berlaku di sekolah",
+                    "Karena demokrasi menolak keberagaman"
+                ],
+                answerIndex: 0,
+                explanation: "Sistem ketatanegaraan selalu beradaptasi dengan kondisi historis dan krisis politik yang dialami bangsa pada masanya."
+            },
+            {
+                question: "Hakikat pemilu dalam sistem demokrasi adalah…",
+                options: [
+                    "Sarana rakyat untuk memilih pemimpin dan wakilnya secara langsung, umum, bebas, rahasia, jujur, dan adil",
+                    "Sarana pemerintah untuk mengabaikan rakyat",
+                    "Sarana untuk menolak keberagaman",
+                    "Sarana untuk menghapus hak rakyat",
+                    "Sarana untuk kepentingan pribadi penguasa"
+                ],
+                answerIndex: 0,
+                explanation: "Pemilu merupakan sarana kedaulatan rakyat yang sah untuk melakukan sirkulasi pergantian pemimpin secara damai."
+            },
+            {
+                question: "Jika pemilu tidak dilaksanakan secara jujur dan adil, maka akibatnya adalah…",
+                options: [
+                    "Legitimasi pemerintahan melemah dan kepercayaan rakyat menurun",
+                    "Demokrasi semakin berkembang",
+                    "Hak rakyat semakin terlindungi",
+                    "Persatuan bangsa semakin kuat",
+                    "Kehidupan masyarakat semakin adil"
+                ],
+                answerIndex: 0,
+                explanation: "Pemilu yang curang akan menghasilkan pemimpin yang ditolak rakyat, menimbulkan krisis kepercayaan, bahkan instabilitas negara."
             }
+            
         ];
 
         let questions = [];
@@ -816,14 +1725,11 @@
         let userSetTime;
 
         function startQuiz() {
-            // Ambil waktu dari input user
             userSetTime = parseInt(document.getElementById('time-input').value);
             if (isNaN(userSetTime) || userSetTime < 1) userSetTime = 30;
 
-            // Acak urutan soal
             questions = [...dbQuestions].sort(() => Math.random() - 0.5);
             
-            // Tampilkan UI Quiz
             document.getElementById('setup-screen').classList.add('hidden');
             document.getElementById('quiz-screen').classList.remove('hidden');
             
@@ -833,7 +1739,6 @@
         function loadQuestion() {
             const q = questions[currentQuestionIndex];
             
-            // Update UI
             document.getElementById('question-progress').innerText = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
             document.getElementById('question-text').innerText = `${currentQuestionIndex + 1}. ${q.question}`;
             
@@ -841,7 +1746,6 @@
             optionsContainer.innerHTML = '';
             document.getElementById('feedback-box').classList.add('hidden');
             
-            // Render pilihan ganda
             q.options.forEach((opt, index) => {
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
@@ -850,7 +1754,6 @@
                 optionsContainer.appendChild(btn);
             });
 
-            // Set dan jalankan timer
             timeLeft = userSetTime;
             document.getElementById('time-display').innerText = timeLeft;
             clearInterval(timer);
@@ -869,7 +1772,6 @@
             const q = questions[currentQuestionIndex];
             const isCorrect = (selectedIndex === q.answerIndex);
             
-            // Kunci semua tombol setelah dijawab
             const allBtns = document.querySelectorAll('.option-btn');
             allBtns.forEach(b => b.disabled = true);
 
@@ -882,7 +1784,6 @@
             } else {
                 btnElement.style.backgroundColor = '#e74c3c';
                 btnElement.style.color = 'white';
-                // Tunjukin mana jawaban yang benarnya
                 allBtns[q.answerIndex].style.backgroundColor = '#2ecc71';
                 allBtns[q.answerIndex].style.color = 'white';
             }
@@ -893,7 +1794,6 @@
             allBtns.forEach(b => b.disabled = true);
             const q = questions[currentQuestionIndex];
             
-            // Tunjukin jawaban yang benar otomatis
             allBtns[q.answerIndex].style.backgroundColor = '#2ecc71';
             allBtns[q.answerIndex].style.color = 'white';
             
